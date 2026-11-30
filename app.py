@@ -1,6 +1,5 @@
 import streamlit as st
 
-"""
 import re
 from datetime import date
 
@@ -119,10 +118,6 @@ if "suscritos" not in st.session_state:
 st.markdown(
     """
     <style>
-      .hero { background: linear-gradient(135deg, #1d3b6f, #3b6bb5); color: #fff;
-              text-align: center; padding: 56px 24px; border-radius: 12px; margin: 12px 0 24px; }
-      .hero h1 { color: #fff; margin: 0 0 12px; }
-      .hero p { max-width: 760px; margin: 8px auto; font-size: 18px; }
       .arriba { position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px; border-radius: 50%;
                 background: #e8a317; color: #111 !important; text-decoration: none !important;
                 display: flex; align-items: center; justify-content: center; font-size: 20px; z-index: 999; }
@@ -151,19 +146,6 @@ for col, (texto, url, sub) in zip(cabecera[1:-1], MENU):
     else:
         col.link_button(texto, url, use_container_width=True)
 cabecera[-1].link_button("¡Apóyanos!", f"{BASE}/apoyanos/", type="primary", use_container_width=True)
-
-# ---------- Hero ----------
-st.markdown(
-    """
-    <div class="hero">
-      <h1>Derechos. Son tuyos. Defiéndelos.</h1>
-      <p>Una serie de 7 videos y materiales complementarios para conocer algunos derechos humanos
-         universales y derechos constitucionales de Puerto Rico.</p>
-      <p>No se puede defender lo que no se conoce.</p>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
 
 # ---------- Los 7 derechos ----------
 for i, d in enumerate(DERECHOS):
