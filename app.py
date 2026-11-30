@@ -1,21 +1,6 @@
 import streamlit as st
 
 """
-Homepage similar a "Derecho a tener derechos" (Espacios Abiertos), en Streamlit.
-
-Instalar y ejecutar:
-    pip install streamlit
-    streamlit run streamlit_app.py
-
-Botones incluidos:
-  - Redes sociales (Facebook, Twitter, YouTube, Instagram)
-  - Contáctanos y ¡Apóyanos!
-  - Menú con submenús (Herramientas, Quiénes somos, Prensa)
-  - "Ver más / Ver menos" en cada derecho
-  - "Para material educativo pulsa aquí" y "Formato libro B/N" (PDF)
-  - Suscríbete (formulario de correo)
-  - Volver arriba
-"""
 import re
 from datetime import date
 
