@@ -1,14 +1,13 @@
 import streamlit as st
 
 """
-Homepage similar a "Derecho a tener derechos" (Espacios Abiertos).
+Homepage similar a "Derecho a tener derechos" (Espacios Abiertos), en Streamlit.
 
 Instalar y ejecutar:
-    pip install flask
-    python app.py
-    -> abrir http://127.0.0.1:5000
+    pip install streamlit
+    streamlit run streamlit_app.py
 
-Botones incluidos (igual que la página original):
+Botones incluidos:
   - Redes sociales (Facebook, Twitter, YouTube, Instagram)
   - Contáctanos y ¡Apóyanos!
   - Menú con submenús (Herramientas, Quiénes somos, Prensa)
@@ -17,9 +16,12 @@ Botones incluidos (igual que la página original):
   - Suscríbete (formulario de correo)
   - Volver arriba
 """
-from flask import Flask, jsonify, render_template_string, request
+import re
+from datetime import date
 
-app = Flask(__name__)
+import streamlit as st
+
+st.set_page_config(page_title="Derecho a tener derechos", page_icon="⚖️", layout="wide")
 
 BASE = "https://espaciosabiertos.org"
 
@@ -30,10 +32,10 @@ SOCIALES = [
     ("Instagram", "https://www.instagram.com/espaciosabiertospr/"),
 ]
 
-# Menú: (texto, enlace, submenú opcional)
+# Menú: (texto, enlace, submenú)
 MENU = [
     ("Publicaciones", f"{BASE}/publicaciones/", []),
-    ("Herramientas", f"{BASE}/herramientas-2/", [
+    ("Herramientas", None, [
         ("Crédito por trabajo", f"{BASE}/credito-por-trabajo-para-incentivar-nuestra-economia/"),
         ("Diccionario de la Deuda", f"{BASE}/diccionario-de-la-deuda/"),
         ("Gastos Tributarios", f"{BASE}/privilegios-contributivos/"),
@@ -45,19 +47,18 @@ MENU = [
         ("Reclama Tu Dinero", "https://reclamatudineropr.com/"),
         ("Seguridad Alimentaria", f"{BASE}/seguridad-alimentaria/"),
     ]),
-    ("Quiénes somos", f"{BASE}/sobre-nosotros/", [
+    ("Quiénes somos", None, [
+        ("Sobre nosotros", f"{BASE}/sobre-nosotros/"),
         ("Misión", f"{BASE}/sobre-nosotros/#mision"),
     ]),
     ("Blog", f"{BASE}/blog/", []),
-    ("Prensa", "#", [
+    ("Prensa", None, [
         ("EA en los medios", f"{BASE}/ea-en-los-medios/"),
         ("Comunicados de prensa", f"{BASE}/comunicados-de-prensa/"),
         ("Contacto de prensa", f"{BASE}/contacto-de-prensa-2/"),
     ]),
 ]
 
-# Cada derecho: título, resumen (visible), detalle (se muestra con "Ver más"),
-# id del video de YouTube y nombres de los PDF.
 DERECHOS = [
     {
         "titulo": "1. El derecho a tener derechos",
@@ -125,206 +126,123 @@ DERECHOS = [
     },
 ]
 
-SUSCRITOS = []  # En producción, guarda esto en una base de datos.
+# ---------- Estado ----------
+if "suscritos" not in st.session_state:
+    st.session_state.suscritos = []  # En producción, usa una base de datos.
 
-PLANTILLA = """<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Serie de 7 videos sobre derechos humanos y constitucionales.">
-<title>Derecho a tener derechos</title>
-<style>
-  :root { --azul:#1d3b6f; --acento:#e8a317; --texto:#222; --fondo:#fff; --gris:#f3f4f7; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: Georgia, 'Times New Roman', serif; color:var(--texto); background:var(--fondo); line-height:1.6; }
-  a { color:var(--azul); }
-  .barra { background:var(--azul); display:flex; justify-content:space-between; align-items:center; padding:6px 24px; flex-wrap:wrap; gap:8px; }
-  .barra a { color:#fff; text-decoration:none; font:14px Arial, sans-serif; margin-right:14px; }
-  .btn { display:inline-block; padding:10px 20px; border:2px solid var(--azul); border-radius:6px; background:var(--azul);
-         color:#fff; font:bold 15px Arial, sans-serif; text-decoration:none; cursor:pointer; }
-  .btn:hover { background:#14284d; }
-  .btn.acento { background:var(--acento); border-color:var(--acento); color:#111; }
-  .btn.acento:hover { background:#c98d10; }
-  .btn.claro { background:#fff; color:var(--azul); }
-  .btn.claro:hover { background:var(--gris); }
-  .btn.mini { padding:6px 12px; font-size:13px; }
-  header.nav { display:flex; justify-content:space-between; align-items:center; padding:14px 24px; flex-wrap:wrap; gap:12px; border-bottom:1px solid #ddd; }
-  .logo { font:bold 24px Arial, sans-serif; color:var(--azul); text-decoration:none; }
-  nav ul { list-style:none; display:flex; gap:20px; margin:0; padding:0; flex-wrap:wrap; }
-  nav li { position:relative; }
-  nav a { text-decoration:none; font:15px Arial, sans-serif; color:var(--texto); }
-  nav li ul { display:none; position:absolute; top:100%; left:0; background:#fff; border:1px solid #ddd; padding:10px 14px; min-width:210px; flex-direction:column; gap:8px; z-index:10; }
-  nav li:hover > ul, nav li:focus-within > ul { display:flex; }
-  .hero { background:linear-gradient(135deg, var(--azul), #3b6bb5); color:#fff; text-align:center; padding:64px 24px; }
-  .hero h1 { margin:0 0 12px; font-size:clamp(28px, 5vw, 46px); }
-  .hero p { max-width:760px; margin:8px auto; font-size:18px; }
-  .hero .premio { margin-top:20px; }
-  main { max-width:960px; margin:0 auto; padding:32px 20px; }
-  .derecho { display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:start; padding:32px 0; border-bottom:1px solid #e3e3e3; }
-  .derecho h2 { margin-top:0; color:var(--azul); font-size:24px; }
-  .video { position:relative; padding-top:56.25%; background:#000; border-radius:8px; overflow:hidden; }
-  .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
-  .detalle { display:none; }
-  .detalle.abierto { display:block; }
-  .acciones { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
-  .suscribe { background:var(--gris); padding:40px 20px; text-align:center; }
-  .suscribe form { max-width:420px; margin:16px auto 0; display:flex; flex-direction:column; gap:10px; text-align:left; }
-  .suscribe label { font:14px Arial, sans-serif; }
-  .suscribe input { padding:10px; font-size:16px; border:1px solid #bbb; border-radius:6px; }
-  #mensaje { font:14px Arial, sans-serif; min-height:20px; }
-  footer { background:var(--azul); color:#fff; padding:36px 24px; text-align:center; }
-  footer a { color:#fff; margin:0 8px; font:14px Arial, sans-serif; }
-  footer .btn { margin:14px 0; }
-  #arriba { position:fixed; right:20px; bottom:20px; display:none; width:44px; height:44px; border-radius:50%;
-            border:0; background:var(--acento); font-size:20px; cursor:pointer; }
-  @media (max-width: 720px) { .derecho { grid-template-columns:1fr; } }
-</style>
-</head>
-<body>
+# ---------- Estilos ----------
+st.markdown(
+    """
+    <style>
+      .hero { background: linear-gradient(135deg, #1d3b6f, #3b6bb5); color: #fff;
+              text-align: center; padding: 56px 24px; border-radius: 12px; margin: 12px 0 24px; }
+      .hero h1 { color: #fff; margin: 0 0 12px; }
+      .hero p { max-width: 760px; margin: 8px auto; font-size: 18px; }
+      .arriba { position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px; border-radius: 50%;
+                background: #e8a317; color: #111 !important; text-decoration: none !important;
+                display: flex; align-items: center; justify-content: center; font-size: 20px; z-index: 999; }
+      .pie { background: #1d3b6f; color: #fff; padding: 28px; border-radius: 12px; text-align: center; margin-top: 24px; }
+      .pie a { color: #fff; margin: 0 8px; }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
-<div class="barra">
-  <div>
-    {% for nombre, url in sociales %}<a href="{{ url }}" target="_blank" rel="noopener">{{ nombre }}</a>{% endfor %}
-  </div>
-  <a class="btn mini claro" href="{{ base }}/contactanos">Contáctanos</a>
-</div>
+# ---------- Barra superior: redes + contacto ----------
+st.header("", anchor="inicio", divider=False)
+barra = st.columns([1, 1, 1, 1, 3, 1.4])
+for col, (nombre, url) in zip(barra[:4], SOCIALES):
+    col.link_button(nombre, url, use_container_width=True)
+barra[5].link_button("Contáctanos", f"{BASE}/contactanos", use_container_width=True)
 
-<header class="nav">
-  <a class="logo" href="/">Espacios Abiertos</a>
-  <nav>
-    <ul>
-      {% for texto, url, sub in menu %}
-      <li>
-        <a href="{{ url }}">{{ texto }}</a>
-        {% if sub %}
-        <ul>{% for t, u in sub %}<li><a href="{{ u }}">{{ t }}</a></li>{% endfor %}</ul>
-        {% endif %}
-      </li>
-      {% endfor %}
-    </ul>
-  </nav>
-  <a class="btn acento" href="{{ base }}/apoyanos/">¡Apóyanos!</a>
-</header>
+# ---------- Encabezado: logo, menú, apóyanos ----------
+cabecera = st.columns([1.6] + [1] * len(MENU) + [1.2])
+cabecera[0].markdown("### Espacios Abiertos")
+for col, (texto, url, sub) in zip(cabecera[1:-1], MENU):
+    if sub:
+        with col.popover(texto, use_container_width=True):
+            for t, u in sub:
+                st.markdown(f"[{t}]({u})")
+    else:
+        col.link_button(texto, url, use_container_width=True)
+cabecera[-1].link_button("¡Apóyanos!", f"{BASE}/apoyanos/", type="primary", use_container_width=True)
 
-<section class="hero">
-  <h1>Derechos. Son tuyos. Defiéndelos.</h1>
-  <p>Una serie de 7 videos y materiales complementarios para conocer algunos derechos humanos
-     universales y derechos constitucionales de Puerto Rico.</p>
-  <p>No se puede defender lo que no se conoce.</p>
-  <div class="premio"><a class="btn acento" href="#derechos">Ver la serie</a></div>
-</section>
-
-<main id="derechos">
-  {% for d in derechos %}
-  <article class="derecho">
-    <div>
-      <h2>{{ d.titulo }}</h2>
-      <p>{{ d.resumen }}</p>
-      <div class="detalle" id="detalle-{{ loop.index }}"><p>{{ d.detalle }}</p></div>
-      <div class="acciones">
-        <button class="btn mini claro ver-mas" data-target="detalle-{{ loop.index }}" aria-expanded="false">Ver más</button>
-        <a class="btn mini" href="{{ base }}/wp-content/uploads/{{ d.pdf }}" target="_blank" rel="noopener">Para material educativo pulsa aquí</a>
-        <a class="btn mini claro" href="{{ base }}/wp-content/uploads/{{ d.bn }}" target="_blank" rel="noopener">Formato libro B/N</a>
-      </div>
+# ---------- Hero ----------
+st.markdown(
+    """
+    <div class="hero">
+      <h1>Derechos. Son tuyos. Defiéndelos.</h1>
+      <p>Una serie de 7 videos y materiales complementarios para conocer algunos derechos humanos
+         universales y derechos constitucionales de Puerto Rico.</p>
+      <p>No se puede defender lo que no se conoce.</p>
     </div>
-    <div class="video">
-      <iframe src="https://www.youtube.com/embed/{{ d.video }}" title="{{ d.titulo }}" loading="lazy" allowfullscreen></iframe>
+    """,
+    unsafe_allow_html=True,
+)
+
+# ---------- Los 7 derechos ----------
+for i, d in enumerate(DERECHOS):
+    clave = f"abierto_{i}"
+    st.session_state.setdefault(clave, False)
+
+    texto, video = st.columns(2, gap="large")
+    with texto:
+        st.subheader(d["titulo"])
+        st.write(d["resumen"])
+        if st.session_state[clave]:
+            st.write(d["detalle"])
+
+        b1, b2, b3 = st.columns([1, 2, 1.4])
+        etiqueta = "Ver menos" if st.session_state[clave] else "Ver más"
+        if b1.button(etiqueta, key=f"btn_{i}", use_container_width=True):
+            st.session_state[clave] = not st.session_state[clave]
+            st.rerun()
+        b2.link_button("Para material educativo pulsa aquí", f"{BASE}/wp-content/uploads/{d['pdf']}",
+                       type="primary", use_container_width=True)
+        b3.link_button("Formato libro B/N", f"{BASE}/wp-content/uploads/{d['bn']}",
+                       use_container_width=True)
+    with video:
+        st.video(f"https://www.youtube.com/watch?v={d['video']}")
+    st.divider()
+
+# ---------- Suscríbete ----------
+st.subheader("Suscríbete")
+st.write("Recibe nuestras notificaciones")
+with st.form("form_suscribir", clear_on_submit=True):
+    correo = st.text_input("Correo electrónico * (requerido)", placeholder="tucorreo@ejemplo.com")
+    enviar = st.form_submit_button("Suscribirme", type="primary")
+if enviar:
+    correo = correo.strip().lower()
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", correo):
+        st.error("Escribe un correo válido.")
+    else:
+        if correo not in st.session_state.suscritos:
+            st.session_state.suscritos.append(correo)
+        st.success("¡Gracias por suscribirte!")
+
+# ---------- Pie de página ----------
+st.markdown("### ¿Qué es EA?")
+st.write(
+    "Promovemos la transparencia y la rendición de cuentas en los haberes públicos porque creemos "
+    "que una sociedad más abierta será también más justa y equitativa."
+)
+st.link_button("¡Apóyanos!", f"{BASE}/apoyanos/", type="primary")
+
+redes = " ".join(f'<a href="{u}" target="_blank">{n}</a>' for n, u in SOCIALES)
+st.markdown(
+    f"""
+    <div class="pie">
+      <p>Síguenos en: {redes}</p>
+      <p>
+        <a href="{BASE}/contactanos-2/" target="_blank">Contáctanos</a>
+        <a href="{BASE}/sitemap/" target="_blank">Sitemap</a>
+        <a href="{BASE}/politica-de-privacidad/" target="_blank">Política de privacidad</a>
+      </p>
+      <p>&copy; {date.today().year} Espacios Abiertos.</p>
     </div>
-  </article>
-  {% endfor %}
-</main>
+    """,
+    unsafe_allow_html=True,
+)
 
-<section class="suscribe">
-  <h2>Suscríbete</h2>
-  <p>Recibe nuestras notificaciones</p>
-  <form id="form-suscribir">
-    <label for="correo">Correo electrónico * (requerido)</label>
-    <input id="correo" name="correo" type="email" required placeholder="tucorreo@ejemplo.com">
-    <button class="btn" type="submit">Suscribirme</button>
-    <div id="mensaje" role="status"></div>
-  </form>
-</section>
-
-<footer>
-  <h3>¿Qué es EA?</h3>
-  <p>Promovemos la transparencia y la rendición de cuentas en los haberes públicos porque creemos
-     que una sociedad más abierta será también más justa y equitativa.</p>
-  <a class="btn acento" href="{{ base }}/apoyanos/">¡Apóyanos!</a>
-  <p>Síguenos en:
-    {% for nombre, url in sociales %}<a href="{{ url }}" target="_blank" rel="noopener">{{ nombre }}</a>{% endfor %}
-  </p>
-  <p>
-    <a href="{{ base }}/contactanos-2/">Contáctanos</a>
-    <a href="{{ base }}/sitemap/">Sitemap</a>
-    <a href="{{ base }}/politica-de-privacidad/">Política de privacidad</a>
-  </p>
-  <p>&copy; {{ anio }} Espacios Abiertos.</p>
-</footer>
-
-<button id="arriba" title="Volver arriba" aria-label="Volver arriba">&uarr;</button>
-
-<script>
-  // Botones "Ver más / Ver menos"
-  document.querySelectorAll('.ver-mas').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var panel = document.getElementById(btn.dataset.target);
-      var abierto = panel.classList.toggle('abierto');
-      btn.textContent = abierto ? 'Ver menos' : 'Ver más';
-      btn.setAttribute('aria-expanded', abierto);
-    });
-  });
-
-  // Botón "Volver arriba"
-  var arriba = document.getElementById('arriba');
-  window.addEventListener('scroll', function () {
-    arriba.style.display = window.scrollY > 400 ? 'block' : 'none';
-  });
-  arriba.addEventListener('click', function () {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-
-  // Formulario de suscripción
-  document.getElementById('form-suscribir').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var msg = document.getElementById('mensaje');
-    fetch('/suscribir', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ correo: document.getElementById('correo').value })
-    })
-      .then(function (r) { return r.json(); })
-      .then(function (data) { msg.textContent = data.mensaje; })
-      .catch(function () { msg.textContent = 'Ocurrió un error. Intenta de nuevo.'; });
-  });
-</script>
-</body>
-</html>
-"""
-
-
-@app.route("/")
-def inicio():
-    from datetime import date
-    return render_template_string(
-        PLANTILLA,
-        base=BASE,
-        sociales=SOCIALES,
-        menu=MENU,
-        derechos=DERECHOS,
-        anio=date.today().year,
-    )
-
-
-@app.route("/suscribir", methods=["POST"])
-def suscribir():
-    correo = ((request.get_json(silent=True) or {}).get("correo") or "").strip().lower()
-    if "@" not in correo or "." not in correo.split("@")[-1]:
-        return jsonify(mensaje="Escribe un correo válido."), 400
-    if correo not in SUSCRITOS:
-        SUSCRITOS.append(correo)
-    return jsonify(mensaje="¡Gracias por suscribirte!")
-
-
-if __name__ == "__main__":
-    app.run(debug=True)
+# ---------- Volver arriba ----------
+st.markdown('<a class="arriba" href="#inicio" title="Volver arriba">&uarr;</a>', unsafe_allow_html=True)
