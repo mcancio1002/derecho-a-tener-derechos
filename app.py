@@ -3,6 +3,7 @@ import streamlit as st
 import html
 import re
 from datetime import date
+from pathlib import Path
 
 import streamlit as st
 import streamlit.components.v1 as components
@@ -219,24 +220,27 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# ---------- Barra superior: redes + contacto ----------
+# ---------- Encabezado: logo + botones en una sola fila ----------
+# Orden: logo, Herramientas, YouTube, Quiénes somos, Contáctanos
 st.header("", anchor="inicio", divider=False)
-barra = st.columns([1, 5, 1.4])
-barra[0].link_button("▶️ YouTube", "https://www.youtube.com/channel/UCQ5LcPlbtv0khuKXO-u2a6w/videos",
-                     use_container_width=True)
-barra[2].link_button("💌 Contáctanos", f"{BASE}/contactanos", use_container_width=True)
 
-# ---------- Encabezado: logo, menú, apóyanos ----------
-cabecera = st.columns([1.6] + [1] * len(MENU) + [1.2])
-cabecera[0].markdown("### 🌈 Espacios Abiertos")
-for col, (texto, url, sub) in zip(cabecera[1:-1], MENU):
-    if sub:
-        with col.popover(texto, use_container_width=True):
-            for t, u in sub:
-                st.markdown(f"[{t}]({u})")
-    else:
-        col.link_button(texto, url, use_container_width=True)
-cabecera[-1].link_button("💖 ¡Apóyanos!", f"{BASE}/apoyanos/", type="primary", use_container_width=True)
+LOGO = Path(__file__).parent / "logo.png"   # el logo debe estar en la misma carpeta que este archivo
+YOUTUBE = "https://www.youtube.com/channel/UCQ5LcPlbtv0khuKXO-u2a6w/videos"
+herramientas, quienes_somos = MENU
+
+
+def boton_menu(col, texto, sub):
+    with col.popover(texto, use_container_width=True):
+        for t, u in sub:
+            st.markdown(f"[{t}]({u})")
+
+
+cabecera = st.columns([2.4, 1.2, 1.2, 1.4, 1.3], vertical_alignment="center")
+cabecera[0].image(str(LOGO), width=320)
+boton_menu(cabecera[1], herramientas[0], herramientas[2])
+cabecera[2].link_button("▶️ YouTube", YOUTUBE, use_container_width=True)
+boton_menu(cabecera[3], quienes_somos[0], quienes_somos[2])
+cabecera[4].link_button("💌 Contáctanos", f"{BASE}/contactanos", use_container_width=True)
 
 st.markdown('<div class="deco">🌈 ⭐ 🎈 ⭐ 🌈</div>', unsafe_allow_html=True)
 
