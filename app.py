@@ -1,4 +1,4 @@
-import streamlit as st
+import streamlist as st
 
 import base64
 import html
@@ -30,10 +30,12 @@ DERECHOS = [
     {
         "emoji": "🌍",
         "titulo": "1. El derecho a tener derechos",
-        "resumen": "La idea de que toda persona tiene derecho a tener derechos se asocia con Hannah Arendt.",
-        "detalle": "Arendt reflexionó sobre la situación de quienes quedan sin ciudadanía y por tanto fuera "
-                   "de la protección de la ley. De ahí surge el reconocimiento de que todos los individuos "
-                   "pueden reclamar que sus derechos sean respetados.",
+        "resumen": "La filósofa alemana Hannah Arendt fue una de las personas que explicó por qué todos tenemos derecho a tener derechos.",
+        "detalle": [
+            "En 1933, cuando un grupo llamado los nazis gobernaba Alemania, muchas personas judías perdieron su ciudadanía. Hannah Arendt fue una de ellas. Al perder su ciudadanía, también perdió la protección de las leyes de su país. A las personas que no tienen la ciudadanía de ningún país se les llama apátridas.",
+            "Hannah Arendt estudió las dificultades que enfrentan las personas que no tienen un país que las proteja. Ella defendía que todas las personas deben tener derechos, sin importar quiénes sean o dónde vivan.",
+            "Hoy reconocemos que todas las personas tienen derechos humanos y que estos deben respetarse y protegerse. El derecho a tener derechos significa que nadie debe quedarse sin protección y que todas las personas pueden exigir que se respeten sus derechos.",
+        ],
         "video": "rMizWVmnEZA",
         "pdf": "Derecho-FINAL.pdf",
         "bn": "EA-DERECHOS-01-Derechos-BW.pdf",
@@ -41,9 +43,11 @@ DERECHOS = [
     {
         "emoji": "📚",
         "titulo": "2. Derecho a la educación",
-        "resumen": "La Constitución de Puerto Rico garantiza una educación que desarrolle plenamente la personalidad.",
-        "detalle": "Esto implica un sistema público gratuito y no sectario, que reconozca la diversidad del "
-                   "estudiantado y se ofrezca en un ambiente libre de discriminación.",
+        "resumen": "La Constitución de Puerto Rico establece que todas las personas tienen derecho a recibir una educación que les ayude a aprender, crecer y respetar los derechos y las libertades de los demás.",
+        "detalle": [
+            "También establece que debe existir un sistema de escuelas públicas gratuito y que no favorezca ninguna religión. La educación debe ser gratuita en las escuelas primarias y secundarias. Además, la escuela primaria debe ser obligatoria, siempre que el Gobierno tenga los recursos necesarios.",
+            "El derecho a la educación no significa solamente poder ir a la escuela. También significa recibir una buena educación que ayude a desarrollar nuestras habilidades y talentos. Las escuelas deben respetar las diferencias de cada estudiante, atender sus necesidades y ofrecer un ambiente donde todos sean tratados con igualdad y respeto.",
+        ],
         "video": "fMN7G4piQV0",
         "pdf": "Educacion-FINAL.pdf",
         "bn": "EA-DERECHOS-02-Educacion-BW.pdf",
@@ -51,9 +55,12 @@ DERECHOS = [
     {
         "emoji": "🔍",
         "titulo": "3. Derecho al acceso a la información",
-        "resumen": "Toda persona puede conocer la información pública que está en manos del Gobierno.",
-        "detalle": "Conocer cómo se manejan los fondos y las decisiones públicas permite opinar, evaluar a los "
-                   "funcionarios y participar de forma informada.",
+        "resumen": "La información es muy importante para nuestra democracia. Todas las personas tienen derecho a conocer la información pública que tiene el Gobierno.",
+        "detalle": [
+            "Cuando conocemos lo que sucede en nuestro país y comunidad, podemos compartir nuestras ideas, dar opiniones y ayudar a tomar decisiones. Tener acceso a la información nos permite expresarnos, aprender y tomar mejores decisiones.",
+            "El Gobierno tiene la responsabilidad de trabajar con transparencia, es decir, de permitir que las personas conozcan cómo realiza su trabajo. Tenemos derecho a saber cómo utiliza el dinero público, qué decisiones toma y cómo trabajan sus funcionarios.",
+            "Para conocer esta información, podemos consultar documentos, estadísticas y otros datos que nos ayuden a entender lo que sucede en Puerto Rico y cómo trabaja el Gobierno.",
+        ],
         "video": "1ZD-S44Y36E",
         "pdf": "Informacion-FINAL.pdf",
         "bn": "EA-DERECHOS-03-Informacion-BW.pdf",
@@ -61,9 +68,11 @@ DERECHOS = [
     {
         "emoji": "🗳️",
         "titulo": "4. Derecho a la participación política",
-        "resumen": "Sin participación no hay democracia: todas las personas pueden decidir cómo se gobierna.",
-        "detalle": "Participar es más que votar: significa que las propuestas de distintos grupos se "
-                   "estudien con seriedad y que cada comunidad tenga voz en las decisiones que la afectan.",
+        "resumen": "La participación de las personas es necesaria para que exista una democracia. Todas las personas tienen derecho a participar y ayudar a tomar decisiones sobre cómo se gobierna nuestro país. Este derecho es igual para todos, sin importar sus diferencias.",
+        "detalle": [
+            "Participar significa que las opiniones, ideas y experiencias de las personas deben ser escuchadas y tomadas en cuenta. No es suficiente con escuchar lo que alguien tiene que decir; también es importante estudiar sus ideas y propuestas con atención.",
+            "La participación política no significa solamente votar en las elecciones o pertenecer a un partido político. También significa compartir ideas, trabajar en equipo y proponer soluciones para mejorar nuestra escuela, comunidad y país. Todas las personas podemos ayudar a resolver los problemas que nos afectan.",
+        ],
         "video": "KL3BpPgW2FY",
         "pdf": "Opinion-Politica-FINAL.pdf",
         "bn": "EA-DERECHOS-04-PartPolitica-BW.pdf",
@@ -71,9 +80,11 @@ DERECHOS = [
     {
         "emoji": "⚖️",
         "titulo": "5. Derecho al acceso a la justicia",
-        "resumen": "Es el derecho a usar los mecanismos legales para que se protejan todos los demás derechos.",
-        "detalle": "No hay acceso a la justicia cuando razones económicas, sociales o culturales hacen que el "
-                   "sistema discrimine. Sin él, otros derechos no pueden exigirse.",
+        "resumen": "Todas las personas tienen derecho a recibir un trato justo y a buscar ayuda cuando sus derechos no son respetados. El acceso a la justicia permite que las personas acudan a los tribunales y otras instituciones para proteger sus derechos.",
+        "detalle": [
+            "No existe justicia cuando una persona recibe un trato diferente o injusto por su situación económica, social, sus ideas o su cultura.",
+            "El acceso a la justicia ayuda a proteger otros derechos, como el derecho al trabajo, a la educación y a recibir información. Todas las personas deben tener la misma oportunidad de pedir ayuda y recibir protección cuando lo necesiten.",
+        ],
         "video": "YurWptHGE5M",
         "pdf": "Acceso-Justicia-FINAL.pdf",
         "bn": "EA-DERECHOS-05-Justicia-BW.pdf",
@@ -81,9 +92,12 @@ DERECHOS = [
     {
         "emoji": "🛠️",
         "titulo": "6. Derecho al trabajo",
-        "resumen": "Toda persona puede elegir libremente su trabajo y recibir una paga digna.",
-        "detalle": "Los patronos no pueden discriminar y deben garantizar ambientes seguros. También se "
-                   "reconoce el derecho a organizarse sindicalmente.",
+        "resumen": "Todas las personas tienen derecho a escoger libremente el trabajo que desean realizar. Nadie debe tener menos oportunidades de conseguir un empleo por su edad, género o situación social.",
+        "detalle": [
+            "Los patronos, ya sean empresas o el Gobierno, no pueden tratar injustamente a las personas por su edad, color de piel, sexo, lugar de nacimiento, creencias, ideas o por otras diferencias personales.",
+            "Toda persona que trabaja tiene derecho a recibir un pago justo por su esfuerzo. También tiene derecho a unirse con otros trabajadores para defender sus derechos y pedir mejores condiciones de trabajo.",
+            "Los patronos deben ofrecer lugares de trabajo seguros, adecuados y libres de discriminación. Gracias al esfuerzo de muchos trabajadores que se han unido para defender sus derechos, hoy existen mejores reglas y condiciones de trabajo.",
+        ],
         "video": "p4gJn6G36VM",
         "pdf": "Trabajo-FINAL.pdf",
         "bn": "EA-DERECHOS-06-Trabajo-BW.pdf",
@@ -91,35 +105,39 @@ DERECHOS = [
     {
         "emoji": "💛",
         "titulo": "7. Derecho a la dignidad",
-        "resumen": "La dignidad es el valor que tiene toda persona por el simple hecho de serlo.",
-        "detalle": "Respetarla obliga a crear condiciones para satisfacer necesidades básicas y a no "
-                   "discriminar por edad, sexo, raza, nacionalidad, orientación u otra condición.",
+        "resumen": "La dignidad humana significa que todas las personas tienen un gran valor por el simple hecho de existir. Respetar la dignidad significa tratar a todos con igualdad, ayudarles a cubrir sus necesidades básicas y permitirles crecer y desarrollarse.",
+        "detalle": [
+            "Respetar la dignidad es muy importante para vivir en una sociedad donde todas las personas sean tratadas con justicia y respeto, tanto por los demás como por el Gobierno.",
+            "La dignidad humana celebra las diferencias.",
+            "Nadie debe ser tratado injustamente por su edad, color de piel, apariencia, lugar de nacimiento, situación económica, género o por ser diferente a los demás.",
+            "El Gobierno tiene la responsabilidad de proteger la dignidad de todas las personas. También debe ayudar a que puedan vivir con libertad y tener acceso a servicios importantes, como la salud, la educación y una vivienda segura.",
+        ],
         "video": "yTGCsf9OpmA",
         "pdf": "Dignidad-FINAL.pdf",
         "bn": "EA-DERECHOS-07-Dignidad-BW.pdf",
     },
 ]
 
-# ---------- Estilos infantiles con colores vivos ----------
+# ---------- Estilos pastel para niños ----------
 st.markdown(
     """
     <style>
       @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap');
 
       :root {
-        --crema: #FFFDF7;
-        --rosa: #FF6FB5;     --rosa-fuerte: #D6338A;
-        --durazno: #FFA630;
-        --amarillo: #FFD23F;
-        --menta: #4CD98A;
-        --cielo: #3FA9F5;    --cielo-fuerte: #1B6EC2;
-        --lavanda: #A66CFF;
-        --texto: #1B1F4B;
+        --crema: #FFF9F0;
+        --rosa: #FFD6E8;     --rosa-fuerte: #FF9EC4;
+        --durazno: #FFE5CC;
+        --amarillo: #FFF3B0;
+        --menta: #CFF5E7;
+        --cielo: #D4ECFF;    --cielo-fuerte: #9CCBFF;
+        --lavanda: #E5DBFF;
+        --texto: #4A4063;
       }
 
-      /* Fondo claro para que los colores vivos resalten */
+      /* Fondo con degradado suave */
       .stApp {
-        background: linear-gradient(180deg, #FFFDF7 0%, #F2F8FF 100%);
+        background: linear-gradient(180deg, #FFF9F0 0%, #F3EBFF 45%, #E6F7F1 100%);
         color: var(--texto);
       }
       /* Información: Verdana. Títulos y botones: Fredoka. */
@@ -176,8 +194,8 @@ st.markdown(
 
       /* Banner con borde colorido */
       .banner { max-width: 1100px; margin: 10px auto 56px; padding: 9px; border-radius: 36px;
-                background: linear-gradient(135deg, #FF5A5F, #FFA630, #FFD23F, #4CD98A, #3FA9F5, #A66CFF, #FF5A5F);
-                box-shadow: 0 6px 0 rgba(27,31,75,.25); }
+                background: linear-gradient(135deg, #FF9EC4, #FFE066, #7ED9B8, #9CCBFF, #C3A6FF, #FF9EC4);
+                box-shadow: 0 6px 0 rgba(74,64,99,.25); }
       .banner img { display: block; width: 100%; height: auto; border-radius: 27px; }
 
       /* Texto de introducción */
@@ -189,7 +207,7 @@ st.markdown(
       .intro p:last-child { margin-bottom: 0; }
 
       /* Pie de página */
-      .pie { background: linear-gradient(135deg, #A66CFF, #3FA9F5, #4CD98A); color: var(--texto);
+      .pie { background: linear-gradient(135deg, #E5DBFF, #D4ECFF, #CFF5E7); color: var(--texto);
              padding: 28px; border-radius: 32px; text-align: center; margin-top: 24px;
              border: 4px solid #fff; box-shadow: 0 6px 0 var(--lavanda); }
       .pie p { margin: 0; }
@@ -197,8 +215,8 @@ st.markdown(
 
       /* Página de juegos */
       .juegos-banner { max-width: 1000px; margin: 10px auto 30px; padding: 26px 20px; border-radius: 36px;
-                       text-align: center; border: 6px solid #fff; box-shadow: 0 8px 0 rgba(27,31,75,.25);
-                       background: linear-gradient(135deg, #FF6FB5, #FFD23F, #4CD98A, #3FA9F5, #A66CFF); }
+                       text-align: center; border: 6px solid #fff; box-shadow: 0 8px 0 rgba(74,64,99,.25);
+                       background: linear-gradient(135deg, #FFD6E8, #FFF3B0, #CFF5E7, #D4ECFF, #E5DBFF); }
       .juegos-titulo { font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif;
                        font-size: clamp(2.1rem, 5.5vw, 3.6rem); font-weight: 600; color: var(--texto); margin: 4px 0 8px; }
       .juegos-banner p { font-size: 1.05rem; margin: 0; }
@@ -210,32 +228,35 @@ st.markdown(
       .como { max-width: 640px; margin: 4px auto 10px; background: #fff; border: 3px dashed var(--cielo-fuerte);
               border-radius: 22px; padding: 10px 18px; text-align: center; font-size: 1rem; }
       /* Botones del menú de juegos */
-      div[class*="st-key-juego_"], div[class*="st-key-juego_"] [data-testid="stPageLink"] { width: 100%; }
-      div[class*="st-key-juego_"] a { display: flex; justify-content: center; align-items: center; width: 100%;
-          height: 170px; box-sizing: border-box; padding: 0 14px; border: 5px solid #fff; border-radius: 34px; text-decoration: none;
-          box-shadow: 0 9px 0 rgba(27,31,75,.25); transition: transform .15s ease, box-shadow .15s ease; }
+      div[class*="st-key-juego_"], div[class*="st-key-juego_"] > div,
+      div[class*="st-key-juego_"] [data-testid="stElementContainer"],
+      div[class*="st-key-juego_"] [data-testid="stPageLink"] { width: 100% !important; max-width: 100% !important; }
+      div[class*="st-key-juego_"] a { display: flex; justify-content: center; align-items: center;
+          width: 100% !important; height: 170px !important; min-height: 170px !important;
+          box-sizing: border-box; padding: 0 14px; border: 5px solid #fff; border-radius: 34px; text-decoration: none;
+          box-shadow: 0 9px 0 rgba(74,64,99,.25); transition: transform .15s ease, box-shadow .15s ease; }
       div[class*="st-key-juego_"] a p { font-size: clamp(1.4rem, 2.4vw, 2rem) !important; font-weight: 600;
           line-height: 1.25; text-align: center; margin: 0; }
       div[class*="st-key-juego_"] a:hover { transform: translateY(-7px) rotate(-1.5deg) scale(1.02);
-          box-shadow: 0 16px 0 rgba(27,31,75,.25); }
-      .st-key-juego_0 a { background: #FF6FB5; } .st-key-juego_1 a { background: #FFD23F; }
-      .st-key-juego_2 a { background: #4CD98A; } .st-key-juego_3 a { background: #3FA9F5; }
+          box-shadow: 0 16px 0 rgba(74,64,99,.25); }
+      .st-key-juego_0 a { background: #FFD6E8; } .st-key-juego_1 a { background: #FFF3B0; }
+      .st-key-juego_2 a { background: #CFF5E7; } .st-key-juego_3 a { background: #D4ECFF; }
 
       /* Botón para volver al menú de juegos */
-      .st-key-volver a { display: inline-flex; background: var(--amarillo); border: 3px solid #C79100;
-          border-radius: 999px; padding: 6px 20px; box-shadow: 0 4px 0 #C79100; text-decoration: none; }
+      .st-key-volver a { display: inline-flex; background: var(--amarillo); border: 3px solid #F2C94C;
+          border-radius: 999px; padding: 6px 20px; box-shadow: 0 4px 0 #F2C94C; text-decoration: none; }
       .st-key-volver a:hover { transform: translateY(-2px); }
 
       /* Material para educadores */
       .mat-titulo { font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif; font-size: 1.3rem;
                     font-weight: 600; color: var(--texto); border: 4px solid #fff; border-radius: 22px;
-                    padding: 8px 18px; margin: 22px 0 10px; box-shadow: 0 5px 0 rgba(27,31,75,.30); }
+                    padding: 8px 18px; margin: 22px 0 10px; box-shadow: 0 5px 0 rgba(74,64,99,.30); }
 
       /* Volver arriba */
       .arriba { position: fixed; right: 20px; bottom: 20px; width: 56px; height: 56px; border-radius: 50%;
                 background: var(--amarillo); color: var(--texto) !important; text-decoration: none !important;
                 display: flex; align-items: center; justify-content: center; font-size: 26px; z-index: 999;
-                border: 4px solid #C79100; box-shadow: 0 5px 0 #C79100; }
+                border: 4px solid #F2C94C; box-shadow: 0 5px 0 #F2C94C; }
       .arriba:hover { transform: translateY(-4px); }
     </style>
     """,
@@ -930,23 +951,23 @@ BANNER_B64 = (
 )
 
 # ---------- Los 7 derechos: flashcards ----------
-COLORES_CARTA = ["#FF6FB5", "#FFD23F", "#4CD98A", "#3FA9F5", "#A66CFF", "#FFA630", "#FF6FB5"]
+COLORES_CARTA = ["#FFD6E8", "#FFF3B0", "#CFF5E7", "#D4ECFF", "#E5DBFF", "#FFE5CC", "#FFD6E8"]
 ALTO_CARTA = 660
 
 PLANTILLA_CARTA = """
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif; color: #1B1F4B;
+  body { font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif; color: #4A4063;
          background: transparent; padding: 0 10px 16px; }
   .escena { perspective: 1200px; max-width: 640px; margin: 0 auto; }
   .carta { height: __ALTO__px; background: __COLOR__; border: 5px solid #fff; border-radius: 32px;
-           box-shadow: 0 8px 0 rgba(27,31,75,.25); overflow: hidden; transition: transform .28s ease; }
+           box-shadow: 0 8px 0 rgba(74,64,99,.25); overflow: hidden; transition: transform .28s ease; }
   .cara { height: 100%; padding: 22px; display: flex; flex-direction: column; align-items: center; }
 
   /* Frente */
   .frente { justify-content: center; text-align: center; cursor: pointer; gap: 10px;
-            border: 4px dashed rgba(27,31,75,.3); border-radius: 26px; margin: 0; }
+            border: 4px dashed rgba(74,64,99,.3); border-radius: 26px; margin: 0; }
   .frente .emoji { font-size: 96px; line-height: 1; }
   .frente .num { background: #fff; border-radius: 999px; padding: 4px 18px; font-size: 18px; font-weight: 600; }
   .frente h2 { font-size: 32px; font-weight: 600; line-height: 1.25; }
@@ -963,12 +984,14 @@ PLANTILLA_CARTA = """
   .video iframe { width: 100%; height: 100%; border: 0; }
   .detalle { display: none; background: #fff; border-radius: 20px; padding: 12px 16px; text-align: left;
              font-size: 14px; line-height: 1.55; }
+  .detalle p { margin: 0 0 10px; font-size: 14px; line-height: 1.55; }
+  .detalle p:last-child { margin-bottom: 0; }
   .fila { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; padding-bottom: 6px; }
-  .boton { font-family: inherit; font-size: 17px; font-weight: 600; color: #1B1F4B; background: #3FA9F5;
-           border: 3px solid #1B6EC2; border-radius: 999px; padding: 6px 18px; cursor: pointer;
-           box-shadow: 0 4px 0 #1B6EC2; }
+  .boton { font-family: inherit; font-size: 17px; font-weight: 600; color: #4A4063; background: #D4ECFF;
+           border: 3px solid #9CCBFF; border-radius: 999px; padding: 6px 18px; cursor: pointer;
+           box-shadow: 0 4px 0 #9CCBFF; }
   .boton:hover { transform: translateY(-2px); }
-  .boton.rosa { background: #FF6FB5; border-color: #D6338A; box-shadow: 0 4px 0 #D6338A; }
+  .boton.rosa { background: #FFD6E8; border-color: #FF9EC4; box-shadow: 0 4px 0 #FF9EC4; }
   .frente h2, .frente .num, .frente .pista, .dorso h3, .boton { font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif; }
 </style>
 
@@ -1021,6 +1044,7 @@ PLANTILLA_CARTA = """
     var visible = d.style.display === 'block';
     d.style.display = visible ? 'none' : 'block';
     document.getElementById('mas').textContent = visible ? '👀 Ver más' : '🙈 Ver menos';
+    if (!visible) d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 </script>
 """
@@ -1036,7 +1060,7 @@ def flashcard(d, i):
         "__TITULO__": html.escape(d["titulo"].split(". ", 1)[-1]),
         "__VIDEO__": d["video"],
         "__RESUMEN__": html.escape(d["resumen"]),
-        "__DETALLE__": html.escape(d["detalle"]),
+        "__DETALLE__": "".join("<p>" + html.escape(p) + "</p>" for p in d["detalle"]),
     }
     salida = PLANTILLA_CARTA
     for clave, valor in valores.items():
@@ -1069,18 +1093,18 @@ CSS_JUEGO = """
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif; color: #1B1F4B;
+  body { font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif; color: #4A4063;
          background: transparent; padding: 0 10px 16px; }
   .tablero { max-width: 640px; margin: 0 auto; background: __FONDO__; border: 5px solid #fff;
-             border-radius: 32px; box-shadow: 0 8px 0 rgba(27,31,75,.25); padding: 20px; text-align: center; }
+             border-radius: 32px; box-shadow: 0 8px 0 rgba(74,64,99,.25); padding: 20px; text-align: center; }
   .barra { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
            margin-bottom: 14px; font-size: 19px; font-weight: 600; }
   .pildora { background: #fff; border-radius: 999px; padding: 6px 16px; }
-  .boton { font-family: inherit; font-size: 18px; font-weight: 600; color: #1B1F4B; background: #3FA9F5;
-           border: 3px solid #1B6EC2; border-radius: 999px; padding: 8px 22px; cursor: pointer;
-           box-shadow: 0 4px 0 #1B6EC2; margin-top: 10px; }
+  .boton { font-family: inherit; font-size: 18px; font-weight: 600; color: #4A4063; background: #D4ECFF;
+           border: 3px solid #9CCBFF; border-radius: 999px; padding: 8px 22px; cursor: pointer;
+           box-shadow: 0 4px 0 #9CCBFF; margin-top: 10px; }
   .boton:hover { transform: translateY(-2px); }
-  .boton.rosa { background: #FF6FB5; border-color: #D6338A; box-shadow: 0 4px 0 #D6338A; }
+  .boton.rosa { background: #FFD6E8; border-color: #FF9EC4; box-shadow: 0 4px 0 #FF9EC4; }
   .mensaje { min-height: 34px; margin-top: 10px; font-size: 16px; font-weight: 600; line-height: 1.4; }
   .confeti { position: fixed; top: -40px; font-size: 28px; pointer-events: none; animation: cae 2.4s linear forwards; }
   @keyframes cae { to { transform: translateY(110vh) rotate(360deg); } }
@@ -1124,13 +1148,13 @@ def juego(fondo, extra_css, cuerpo, script, datos=None):
 # ----- Juego 1: Memoria de derechos -----
 MEMORIA_CSS = """
   .rejilla { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-  .c { height: 104px; font-family: inherit; font-size: 40px; color: #1B1F4B; background: #FF6FB5;
+  .c { height: 104px; font-family: inherit; font-size: 40px; color: #4A4063; background: #FFD6E8;
        border: 3px solid #fff; border-radius: 20px; cursor: pointer; padding: 4px;
-       box-shadow: 0 4px 0 rgba(27,31,75,.25); word-break: break-word; }
+       box-shadow: 0 4px 0 rgba(74,64,99,.25); word-break: break-word; }
   .c:hover { transform: scale(1.04); }
   .c.vol { background: #fff; }
   .c.nom { font-size: 12px; font-weight: 600; }
-  .c.ok { background: #4CD98A; border-color: #1E9E5A; }
+  .c.ok { background: #CFF5E7; border-color: #7ED9B8; }
 """
 MEMORIA_HTML = """
 <div class="tablero">
@@ -1198,20 +1222,20 @@ iniciar();
 
 def juego_memoria():
     pares = [[d["emoji"], n] for d, n in zip(DERECHOS, NOMBRES_CORTOS)]
-    return juego("#FFD23F", MEMORIA_CSS, MEMORIA_HTML, MEMORIA_JS, {"__PARES__": pares})
+    return juego("#FFF3B0", MEMORIA_CSS, MEMORIA_HTML, MEMORIA_JS, {"__PARES__": pares})
 
 
 # ----- Juego 2: ¿Qué derecho es? -----
 QUIZ_CSS = """
   .progreso { height: 14px; background: #fff; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
-  #prog { height: 100%; width: 0; background: linear-gradient(90deg, #FF6FB5, #FFD23F, #4CD98A); transition: width .3s; }
+  #prog { height: 100%; width: 0; background: linear-gradient(90deg, #FF9EC4, #FFE066, #7ED9B8); transition: width .3s; }
   .pregunta { background: #fff; border-radius: 22px; padding: 14px 18px; font-size: 18px; line-height: 1.5; margin-bottom: 14px; }
   .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .op { font-family: inherit; font-size: 15px; font-weight: 600; color: #1B1F4B; background: #fff;
-        border: 3px solid #A66CFF; border-radius: 18px; padding: 12px 8px; cursor: pointer; }
-  .op:hover { transform: translateY(-2px); border-color: #6A2FD6; }
-  .op.bien { background: #4CD98A; border-color: #1E9E5A; }
-  .op.mal { background: #FF6FB5; border-color: #D6338A; }
+  .op { font-family: inherit; font-size: 15px; font-weight: 600; color: #4A4063; background: #fff;
+        border: 3px solid #E5DBFF; border-radius: 18px; padding: 12px 8px; cursor: pointer; }
+  .op:hover { transform: translateY(-2px); border-color: #C3A6FF; }
+  .op.bien { background: #CFF5E7; border-color: #7ED9B8; }
+  .op.mal { background: #FFD6E8; border-color: #FF9EC4; }
 """
 QUIZ_HTML = """
 <div class="tablero">
@@ -1296,7 +1320,7 @@ iniciar();
 
 def juego_quiz():
     nombres = [[d["emoji"], n] for d, n in zip(DERECHOS, NOMBRES_CORTOS)]
-    return juego("#3FA9F5", QUIZ_CSS, QUIZ_HTML, QUIZ_JS, {"__SIT__": SITUACIONES, "__NOM__": nombres})
+    return juego("#D4ECFF", QUIZ_CSS, QUIZ_HTML, QUIZ_JS, {"__SIT__": SITUACIONES, "__NOM__": nombres})
 
 
 # ----- Juego 3: Sopa de letras -----
@@ -1304,14 +1328,14 @@ SOPA_PALABRAS = ["ESCUELA", "JUSTICIA", "DIGNIDAD", "TRABAJO", "RESPETO", "VOTAR
 
 SOPA_CSS = """
   .sopa { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; max-width: 520px; margin: 0 auto 12px; }
-  .l { aspect-ratio: 1; font-family: inherit; font-size: clamp(14px, 3.8vw, 24px); font-weight: 600; color: #1B1F4B;
-       background: #fff; border: 3px solid #A66CFF; border-radius: 12px; cursor: pointer; padding: 0; }
-  .l:hover { border-color: #6A2FD6; }
-  .l.sel { background: #FFB703; border-color: #C79100; }
-  .l.h0 { background: #FF6FB5; border-color: #D6338A; } .l.h1 { background: #4CD98A; border-color: #1E9E5A; }
-  .l.h2 { background: #3FA9F5; border-color: #1B6EC2; } .l.h3 { background: #A66CFF; border-color: #6A2FD6; }
-  .l.h4 { background: #FFA630; border-color: #D9770A; } .l.h5 { background: #FFD23F; border-color: #C79100; }
-  .l.h6 { background: #8BD43F; border-color: #4E9B12; }
+  .l { aspect-ratio: 1; font-family: inherit; font-size: clamp(14px, 3.8vw, 24px); font-weight: 600; color: #4A4063;
+       background: #fff; border: 3px solid #E5DBFF; border-radius: 12px; cursor: pointer; padding: 0; }
+  .l:hover { border-color: #C3A6FF; }
+  .l.sel { background: #FFE066; border-color: #F2C94C; }
+  .l.h0 { background: #FFD6E8; border-color: #FF9EC4; } .l.h1 { background: #CFF5E7; border-color: #7ED9B8; }
+  .l.h2 { background: #D4ECFF; border-color: #9CCBFF; } .l.h3 { background: #E5DBFF; border-color: #C3A6FF; }
+  .l.h4 { background: #FFE5CC; border-color: #FFB57A; } .l.h5 { background: #FFF3B0; border-color: #F2C94C; }
+  .l.h6 { background: #D8F5B8; border-color: #8FD14F; }
   .lista { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0; }
   .chip { background: #fff; border-radius: 999px; padding: 5px 14px; font-weight: 600; font-size: 14px; }
   .chip.hecha { text-decoration: line-through; opacity: .6; }
@@ -1431,7 +1455,7 @@ nueva();
 
 
 def juego_sopa():
-    return juego("#4CD98A", SOPA_CSS, SOPA_HTML, SOPA_JS, {"__PAL__": SOPA_PALABRAS})
+    return juego("#CFF5E7", SOPA_CSS, SOPA_HTML, SOPA_JS, {"__PAL__": SOPA_PALABRAS})
 
 
 # ----- Juego 4: Crucigrama -----
@@ -1453,20 +1477,20 @@ CRUCI_CSS = """
   .cruci { display: grid; gap: 3px; margin: 0 auto 8px; }
   .cel { position: relative; aspect-ratio: 1; }
   .cel input { width: 100%; height: 100%; text-align: center; font-family: inherit; font-size: clamp(14px, 4vw, 22px);
-               font-weight: 600; color: #1B1F4B; background: #fff; border: 3px solid #A66CFF; border-radius: 10px;
+               font-weight: 600; color: #4A4063; background: #fff; border: 3px solid #E5DBFF; border-radius: 10px;
                padding: 6px 0 0; text-transform: uppercase; outline: none; }
-  .cel.act input { background: #FFD23F; border-color: #C79100; }
-  .cel.cur input { background: #FFB703; border-color: #B36B00; }
-  .cel input.bien { background: #4CD98A; border-color: #1E9E5A; }
-  .cel input.mal { background: #FF6FB5; border-color: #D6338A; }
-  .cel input.pista { color: #6A2FD6; }
+  .cel.act input { background: #FFF3B0; border-color: #F2C94C; }
+  .cel.cur input { background: #FFE066; border-color: #E8A317; }
+  .cel input.bien { background: #CFF5E7; border-color: #7ED9B8; }
+  .cel input.mal { background: #FFD6E8; border-color: #FF9EC4; }
+  .cel input.pista { color: #8E5CFF; }
   .cel .n { position: absolute; top: 2px; left: 5px; font-size: 11px; font-weight: 600; pointer-events: none; }
   .fila { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
   .dosc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: left; margin-top: 16px; }
   .dosc h4 { font-size: 18px; margin-bottom: 6px; }
   .it { background: #fff; border-radius: 14px; padding: 7px 10px; margin-bottom: 6px; font-size: 13px;
         line-height: 1.3; cursor: pointer; }
-  .it:hover { background: #FFD23F; }
+  .it:hover { background: #FFF3B0; }
 """
 CRUCI_HTML = """
 <div class="tablero">
@@ -1640,7 +1664,7 @@ construir();
 
 
 def juego_crucigrama():
-    return juego("#FFA630", CRUCI_CSS, CRUCI_HTML, CRUCI_JS, {"__ENT__": CRUCIGRAMA})
+    return juego("#FFE5CC", CRUCI_CSS, CRUCI_HTML, CRUCI_JS, {"__ENT__": CRUCIGRAMA})
 
 
 # ---------- Páginas ----------
@@ -1701,7 +1725,10 @@ def pagina_juegos():
         for i, (pagina, etiqueta) in enumerate(JUEGOS_MENU):
             with (fila1 + fila2)[i]:
                 with contenedor(f"juego_{i}"):
-                    st.page_link(pagina, label=etiqueta)
+                    try:
+                        st.page_link(pagina, label=etiqueta, width="stretch")
+                    except TypeError:  # versiones de Streamlit sin el parámetro width
+                        st.page_link(pagina, label=etiqueta)
 
 
 def pagina_de_juego(instrucciones, contenido, alto):
