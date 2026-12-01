@@ -2,6 +2,7 @@ import streamlit as st
 
 import base64
 import html
+import json
 
 import streamlit as st
 import streamlit.components.v1 as components
@@ -18,16 +19,11 @@ SOCIALES = [
 ]
 
 # Menú: (texto, enlace, submenú)
-MENU = [
-    ("🧰 Herramientas", None, [
-        ("Derechos", "#derechos"),          # baja a las flashcards de esta misma página
-        ("Juegos", "#"),                    # pon aquí el enlace de tus juegos
-        ("Material para educadores", "#"),  # pon aquí el enlace del material
-    ]),
-    ("👋 Quiénes somos", None, [
-        ("Sobre nosotros", f"{BASE}/sobre-nosotros/"),
-        ("Misión", f"{BASE}/sobre-nosotros/#mision"),
-    ]),
+YOUTUBE = "https://www.youtube.com/channel/UCQ5LcPlbtv0khuKXO-u2a6w/videos"
+
+QUIENES_SOMOS = [
+    ("Sobre nosotros", f"{BASE}/sobre-nosotros/"),
+    ("Misión", f"{BASE}/sobre-nosotros/#mision"),
 ]
 
 DERECHOS = [
@@ -178,7 +174,7 @@ st.markdown(
       .banner img { display: block; width: 100%; height: auto; border-radius: 27px; }
 
       /* Texto de introducción */
-      .intro { max-width: 900px; margin: 0 auto -0.6rem; text-align: center; }
+      .intro { max-width: 900px; margin: 0 auto 0.6rem; text-align: center; }
       .intro-titulo { font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif;
                       font-size: clamp(1.9rem, 4.2vw, 2.9rem); font-weight: 600; line-height: 1.2;
                       color: var(--texto); margin: 0 0 16px; }
@@ -192,6 +188,35 @@ st.markdown(
       .pie p { margin: 0; }
       .pie a { color: var(--texto); font-weight: 600; margin: 0 10px; }
 
+      /* Página de juegos */
+      .juegos-banner { max-width: 1000px; margin: 10px auto 30px; padding: 26px 20px; border-radius: 36px;
+                       text-align: center; border: 6px solid #fff; box-shadow: 0 8px 0 rgba(74,64,99,.25);
+                       background: linear-gradient(135deg, #FFD6E8, #FFF3B0, #CFF5E7, #D4ECFF, #E5DBFF); }
+      .juegos-titulo { font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+                       font-size: clamp(2.1rem, 5.5vw, 3.6rem); font-weight: 600; color: var(--texto); margin: 4px 0 8px; }
+      .juegos-banner p { font-size: 1.25rem; margin: 0; }
+      .flota { display: inline-block; font-size: 2.4rem; margin: 0 10px; animation: flota 2.2s ease-in-out infinite; }
+      .flota:nth-child(2) { animation-delay: .3s; } .flota:nth-child(3) { animation-delay: .6s; }
+      .flota:nth-child(4) { animation-delay: .9s; } .flota:nth-child(5) { animation-delay: 1.2s; }
+      @keyframes flota { 0%, 100% { transform: translateY(0) rotate(-6deg); }
+                         50% { transform: translateY(-14px) rotate(6deg); } }
+      .como { max-width: 640px; margin: 4px auto 10px; background: #fff; border: 3px dashed var(--cielo-fuerte);
+              border-radius: 22px; padding: 10px 18px; text-align: center; font-size: 1.1rem; }
+      /* Botones del menú de juegos */
+      div[class*="st-key-juego_"] a { display: flex; justify-content: center; align-items: center; width: 100%;
+          min-height: 150px; border: 5px solid #fff; border-radius: 34px; text-decoration: none;
+          box-shadow: 0 9px 0 rgba(74,64,99,.25); transition: transform .15s ease, box-shadow .15s ease; }
+      div[class*="st-key-juego_"] a p { font-size: 2rem !important; font-weight: 600; text-align: center; margin: 0; }
+      div[class*="st-key-juego_"] a:hover { transform: translateY(-7px) rotate(-1.5deg) scale(1.02);
+          box-shadow: 0 16px 0 rgba(74,64,99,.25); }
+      .st-key-juego_0 a { background: #FFD6E8; } .st-key-juego_1 a { background: #FFF3B0; }
+      .st-key-juego_2 a { background: #CFF5E7; } .st-key-juego_3 a { background: #D4ECFF; }
+
+      /* Botón para volver al menú de juegos */
+      .st-key-volver a { display: inline-flex; background: var(--amarillo); border: 3px solid #F2C94C;
+          border-radius: 999px; padding: 6px 20px; box-shadow: 0 4px 0 #F2C94C; text-decoration: none; }
+      .st-key-volver a:hover { transform: translateY(-2px); }
+
       /* Volver arriba */
       .arriba { position: fixed; right: 20px; bottom: 20px; width: 56px; height: 56px; border-radius: 50%;
                 background: var(--amarillo); color: var(--texto) !important; text-decoration: none !important;
@@ -203,10 +228,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# ---------- Encabezado: logo + botones en una sola fila ----------
-# Orden: logo, Herramientas, YouTube, Quiénes somos, Contáctanos
-st.header("", anchor="inicio", divider=False)
-
+# ---------- Imágenes incrustadas ----------
 # Logo incrustado en el código: no hace falta subir ningún archivo de imagen
 LOGO_B64 = (
     "iVBORw0KGgoAAAANSUhEUgAAAoAAAACBCAYAAABQDguvAAAz7ElEQVR42u29eXycVb3H//4+M0marulGF7YWhLKKWgTamZQoCAIi"
@@ -892,43 +914,6 @@ BANNER_B64 = (
     "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
     "AAAAAAAAAAAAAAAAAAAAAAAAAAA//9k="
 )
-YOUTUBE = "https://www.youtube.com/channel/UCQ5LcPlbtv0khuKXO-u2a6w/videos"
-herramientas, quienes_somos = MENU
-
-
-def boton_menu(col, texto, sub):
-    with col.popover(texto, use_container_width=True):
-        for t, u in sub:
-            st.markdown(f"[{t}]({u})")
-
-
-cabecera = st.columns([2.4, 1.2, 1.2, 1.4, 1.3], vertical_alignment="center")
-cabecera[0].image(base64.b64decode(LOGO_B64), width=320)
-boton_menu(cabecera[1], herramientas[0], herramientas[2])
-cabecera[2].link_button("▶️ YouTube", YOUTUBE, use_container_width=True)
-boton_menu(cabecera[3], quienes_somos[0], quienes_somos[2])
-cabecera[4].link_button("💌 Contáctanos", f"{BASE}/contactanos", use_container_width=True)
-
-st.markdown(
-    f'<div class="banner"><img src="data:image/jpeg;base64,{BANNER_B64}" '
-    'alt="Derechos. Son tuyos, defiéndelos."></div>',
-    unsafe_allow_html=True,
-)
-
-# ---------- Texto de introducción ----------
-st.markdown(
-    """
-    <div class="intro" id="derechos">
-      <div class="intro-titulo">‘Derechos. Son tuyos. Defiéndelos.’</div>
-      <p>Es una serie de 7 videos y materiales educativos que enseñan sobre algunos derechos humanos
-         y los derechos que tenemos según la Constitución de Puerto Rico.</p>
-      <p>No podemos defender nuestros derechos si no los conocemos. Por eso, queremos ayudar a que todas
-         las personas de Puerto Rico conozcan sus derechos y los de sus comunidades. Así podrán
-         protegerlos y asegurarse de que se respeten.</p>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
 
 # ---------- Los 7 derechos: flashcards ----------
 COLORES_CARTA = ["#FFD6E8", "#FFF3B0", "#CFF5E7", "#D4ECFF", "#E5DBFF", "#FFE5CC", "#FFD6E8"]
@@ -1044,11 +1029,739 @@ def flashcard(d, i):
     return salida
 
 
-# Las tarjetas van centradas en una columna central
-_, centro, _ = st.columns([1, 2.4, 1])
-for i, d in enumerate(DERECHOS):
+# ---------- Juegos ----------
+NOMBRES_CORTOS = ["Tener derechos", "Educación", "Información", "Participación", "Justicia", "Trabajo", "Dignidad"]
+
+# (situación, derecho correcto, explicación)
+SITUACIONES = [
+    ("Marta quiere ir a la escuela para aprender a leer, escribir y descubrir cosas nuevas.",
+     "Educación", "Todas las personas tenemos derecho a aprender."),
+    ("Luis quiere saber en qué se gasta el dinero del gobierno, porque es dinero de todos.",
+     "Información", "Tenemos derecho a conocer la información pública."),
+    ("Los vecinos del barrio se reúnen a votar y a opinar sobre la nueva plaza.",
+     "Participación", "Todas las personas podemos opinar y decidir cómo se gobierna."),
+    ("Una jueza escucha a todos por igual para resolver un problema de forma justa.",
+     "Justicia", "La justicia debe ser igual para todas las personas."),
+    ("Carmen trabaja en un lugar seguro y recibe una paga justa por su esfuerzo.",
+     "Trabajo", "El trabajo debe ser seguro y tener una paga digna."),
+    ("Nadie debe ser tratado mal por su edad, su color de piel o el lugar de donde viene.",
+     "Dignidad", "Toda persona merece respeto por el simple hecho de serlo."),
+    ("No importa dónde vivas ni quién seas: tus derechos deben respetarse siempre.",
+     "Tener derechos", "Toda persona tiene derecho a tener derechos."),
+]
+
+CSS_JUEGO = """
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif; color: #4A4063;
+         background: transparent; padding: 0 10px 16px; }
+  .tablero { max-width: 640px; margin: 0 auto; background: __FONDO__; border: 5px solid #fff;
+             border-radius: 32px; box-shadow: 0 8px 0 rgba(74,64,99,.25); padding: 20px; text-align: center; }
+  .barra { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+           margin-bottom: 14px; font-size: 19px; font-weight: 600; }
+  .pildora { background: #fff; border-radius: 999px; padding: 6px 16px; }
+  .boton { font-family: inherit; font-size: 18px; font-weight: 600; color: #4A4063; background: #D4ECFF;
+           border: 3px solid #9CCBFF; border-radius: 999px; padding: 8px 22px; cursor: pointer;
+           box-shadow: 0 4px 0 #9CCBFF; margin-top: 10px; }
+  .boton:hover { transform: translateY(-2px); }
+  .boton.rosa { background: #FFD6E8; border-color: #FF9EC4; box-shadow: 0 4px 0 #FF9EC4; }
+  .mensaje { min-height: 34px; margin-top: 10px; font-size: 20px; font-weight: 600; line-height: 1.35; }
+  .confeti { position: fixed; top: -40px; font-size: 28px; pointer-events: none; animation: cae 2.4s linear forwards; }
+  @keyframes cae { to { transform: translateY(110vh) rotate(360deg); } }
+  __EXTRA__
+</style>
+"""
+
+JS_COMUN = """
+function fiesta() {
+  var e = ['🎉', '⭐', '🎈', '🌈', '✨', '💛'];
+  for (var i = 0; i < 30; i++) {
+    var s = document.createElement('span');
+    s.className = 'confeti';
+    s.textContent = e[i % e.length];
+    s.style.left = (Math.random() * 92) + '%';
+    s.style.animationDelay = (Math.random() * 0.9) + 's';
+    document.body.appendChild(s);
+    setTimeout(function (x) { x.remove(); }, 3600, s);
+  }
+}
+function mezclar(a) {
+  a = a.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+"""
+
+
+def juego(fondo, extra_css, cuerpo, script, datos=None):
+    """Arma el HTML completo de un juego. `datos` reemplaza marcadores __X__ en el script."""
+    for marcador, valor in (datos or {}).items():
+        script = script.replace(marcador, json.dumps(valor, ensure_ascii=False))
+    pagina = CSS_JUEGO.replace("__FONDO__", fondo).replace("__EXTRA__", extra_css)
+    return pagina + cuerpo + "<script>" + JS_COMUN + script + "</script>"
+
+
+# ----- Juego 1: Memoria de derechos -----
+MEMORIA_CSS = """
+  .rejilla { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .c { height: 104px; font-family: inherit; font-size: 40px; color: #4A4063; background: #FFD6E8;
+       border: 3px solid #fff; border-radius: 20px; cursor: pointer; padding: 4px;
+       box-shadow: 0 4px 0 rgba(74,64,99,.25); word-break: break-word; }
+  .c:hover { transform: scale(1.04); }
+  .c.vol { background: #fff; }
+  .c.nom { font-size: 16px; font-weight: 600; }
+  .c.ok { background: #CFF5E7; border-color: #7ED9B8; }
+"""
+MEMORIA_HTML = """
+<div class="tablero">
+  <div class="barra">
+    <span class="pildora">🎯 Intentos: <b id="n">0</b></span>
+    <span class="pildora">⭐ Parejas: <b id="p">0</b> de 7</span>
+  </div>
+  <div class="rejilla" id="rejilla"></div>
+  <div class="mensaje" id="msg"></div>
+  <button class="boton rosa" onclick="iniciar()">🔄 Jugar otra vez</button>
+</div>
+"""
+MEMORIA_JS = """
+var PARES = __PARES__;
+var abiertas = [], bloqueo = false, intentos = 0, aciertos = 0;
+function iniciar() {
+  intentos = 0; aciertos = 0; abiertas = []; bloqueo = false;
+  document.getElementById('n').textContent = 0;
+  document.getElementById('p').textContent = 0;
+  document.getElementById('msg').textContent = '';
+  var cartas = [];
+  PARES.forEach(function (par, i) {
+    cartas.push({ id: i, t: par[0], nom: false });
+    cartas.push({ id: i, t: par[1], nom: true });
+  });
+  var r = document.getElementById('rejilla');
+  r.innerHTML = '';
+  mezclar(cartas).forEach(function (c) {
+    var b = document.createElement('button');
+    b.className = 'c'; b.textContent = '❓';
+    b.onclick = function () { voltea(b, c); };
+    r.appendChild(b);
+  });
+}
+function voltea(b, c) {
+  if (bloqueo || b.classList.contains('vol') || b.classList.contains('ok')) return;
+  b.classList.add('vol'); b.textContent = c.t;
+  if (c.nom) b.classList.add('nom');
+  abiertas.push([b, c]);
+  if (abiertas.length < 2) return;
+  intentos++;
+  document.getElementById('n').textContent = intentos;
+  var a = abiertas[0], z = abiertas[1];
+  if (a[1].id === z[1].id) {
+    a[0].classList.add('ok'); z[0].classList.add('ok');
+    abiertas = []; aciertos++;
+    document.getElementById('p').textContent = aciertos;
+    if (aciertos === PARES.length) {
+      document.getElementById('msg').textContent = '🎉 ¡Lo lograste en ' + intentos + ' intentos!';
+      fiesta();
+    }
+  } else {
+    bloqueo = true;
+    setTimeout(function () {
+      [a, z].forEach(function (x) {
+        x[0].classList.remove('vol', 'nom'); x[0].textContent = '❓';
+      });
+      abiertas = []; bloqueo = false;
+    }, 900);
+  }
+}
+iniciar();
+"""
+
+
+def juego_memoria():
+    pares = [[d["emoji"], n] for d, n in zip(DERECHOS, NOMBRES_CORTOS)]
+    return juego("#FFF3B0", MEMORIA_CSS, MEMORIA_HTML, MEMORIA_JS, {"__PARES__": pares})
+
+
+# ----- Juego 2: ¿Qué derecho es? -----
+QUIZ_CSS = """
+  .progreso { height: 14px; background: #fff; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+  #prog { height: 100%; width: 0; background: linear-gradient(90deg, #FF9EC4, #FFE066, #7ED9B8); transition: width .3s; }
+  .pregunta { background: #fff; border-radius: 22px; padding: 14px 18px; font-size: 21px; line-height: 1.45; margin-bottom: 14px; }
+  .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .op { font-family: inherit; font-size: 18px; font-weight: 600; color: #4A4063; background: #fff;
+        border: 3px solid #E5DBFF; border-radius: 18px; padding: 12px 8px; cursor: pointer; }
+  .op:hover { transform: translateY(-2px); border-color: #C3A6FF; }
+  .op.bien { background: #CFF5E7; border-color: #7ED9B8; }
+  .op.mal { background: #FFD6E8; border-color: #FF9EC4; }
+"""
+QUIZ_HTML = """
+<div class="tablero">
+  <div class="barra">
+    <span class="pildora">❓ Pregunta <b id="n">1</b> de 7</span>
+    <span class="pildora">⭐ <b id="pts">0</b></span>
+  </div>
+  <div class="progreso"><div id="prog"></div></div>
+  <div class="pregunta" id="q"></div>
+  <div class="opciones" id="ops"></div>
+  <div class="mensaje" id="msg"></div>
+  <button class="boton rosa" id="sig" onclick="siguiente()" style="display:none">Siguiente ➡️</button>
+</div>
+"""
+QUIZ_JS = """
+var SIT = __SIT__, NOM = __NOM__;   // NOM: [[emoji, nombre], ...]
+var orden, idx, pts, bloq;
+function iniciar() {
+  orden = mezclar(SIT); idx = 0; pts = 0;
+  document.getElementById('sig').onclick = siguiente;
+  mostrar();
+}
+function mostrar() {
+  bloq = false;
+  var s = orden[idx];
+  document.getElementById('n').textContent = idx + 1;
+  document.getElementById('pts').textContent = pts;
+  document.getElementById('prog').style.width = (idx / orden.length * 100) + '%';
+  document.getElementById('q').textContent = s[0];
+  document.getElementById('msg').textContent = '';
+  document.getElementById('sig').style.display = 'none';
+  var correcta = NOM.filter(function (x) { return x[1] === s[1]; })[0];
+  var otras = mezclar(NOM.filter(function (x) { return x[1] !== s[1]; })).slice(0, 3);
+  var ops = document.getElementById('ops');
+  ops.innerHTML = '';
+  mezclar(otras.concat([correcta])).forEach(function (o) {
+    var b = document.createElement('button');
+    b.className = 'op'; b.textContent = o[0] + ' ' + o[1];
+    b.onclick = function () { elegir(b, o[1]); };
+    ops.appendChild(b);
+  });
+}
+function elegir(b, nombre) {
+  if (bloq) return;
+  bloq = true;
+  var s = orden[idx], msg = document.getElementById('msg');
+  if (nombre === s[1]) {
+    b.classList.add('bien'); pts++;
+    msg.textContent = '✅ ¡Correcto! ' + s[2];
+  } else {
+    b.classList.add('mal');
+    msg.textContent = '💡 Era «' + s[1] + '». ' + s[2];
+    document.querySelectorAll('.op').forEach(function (x) {
+      if (x.textContent.indexOf(s[1]) > -1) x.classList.add('bien');
+    });
+  }
+  document.getElementById('pts').textContent = pts;
+  var sig = document.getElementById('sig');
+  sig.style.display = 'inline-block';
+  sig.textContent = (idx === orden.length - 1) ? '🏁 Ver mi resultado' : 'Siguiente ➡️';
+}
+function siguiente() {
+  idx++;
+  if (idx >= orden.length) { final(); } else { mostrar(); }
+}
+function final() {
+  document.getElementById('prog').style.width = '100%';
+  var estrellas = pts >= 6 ? '⭐⭐⭐' : (pts >= 4 ? '⭐⭐' : '⭐');
+  document.getElementById('q').textContent = estrellas + ' Acertaste ' + pts + ' de ' + orden.length + '. ' +
+    (pts >= 5 ? '¡Eres un experto en derechos!' : '¡Buen intento! Mira los videos y vuelve a jugar.');
+  document.getElementById('ops').innerHTML = '';
+  document.getElementById('msg').textContent = '';
+  var sig = document.getElementById('sig');
+  sig.style.display = 'inline-block';
+  sig.textContent = '🔄 Jugar otra vez';
+  sig.onclick = iniciar;
+  if (pts >= 5) fiesta();
+}
+iniciar();
+"""
+
+
+def juego_quiz():
+    nombres = [[d["emoji"], n] for d, n in zip(DERECHOS, NOMBRES_CORTOS)]
+    return juego("#D4ECFF", QUIZ_CSS, QUIZ_HTML, QUIZ_JS, {"__SIT__": SITUACIONES, "__NOM__": nombres})
+
+
+# ----- Juego 3: Sopa de letras -----
+SOPA_PALABRAS = ["ESCUELA", "JUSTICIA", "DIGNIDAD", "TRABAJO", "RESPETO", "VOTAR", "DERECHOS"]
+
+SOPA_CSS = """
+  .sopa { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; max-width: 520px; margin: 0 auto 12px; }
+  .l { aspect-ratio: 1; font-family: inherit; font-size: clamp(14px, 3.8vw, 24px); font-weight: 600; color: #4A4063;
+       background: #fff; border: 3px solid #E5DBFF; border-radius: 12px; cursor: pointer; padding: 0; }
+  .l:hover { border-color: #C3A6FF; }
+  .l.sel { background: #FFE066; border-color: #F2C94C; }
+  .l.h0 { background: #FFD6E8; border-color: #FF9EC4; } .l.h1 { background: #CFF5E7; border-color: #7ED9B8; }
+  .l.h2 { background: #D4ECFF; border-color: #9CCBFF; } .l.h3 { background: #E5DBFF; border-color: #C3A6FF; }
+  .l.h4 { background: #FFE5CC; border-color: #FFB57A; } .l.h5 { background: #FFF3B0; border-color: #F2C94C; }
+  .l.h6 { background: #D8F5B8; border-color: #8FD14F; }
+  .lista { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0; }
+  .chip { background: #fff; border-radius: 999px; padding: 5px 14px; font-weight: 600; font-size: 17px; }
+  .chip.hecha { text-decoration: line-through; opacity: .6; }
+"""
+SOPA_HTML = """
+<div class="tablero">
+  <div class="barra"><span class="pildora">🔍 Encontradas: <b id="n">0</b> de 7</span></div>
+  <div class="sopa" id="sopa"></div>
+  <div class="lista" id="lista"></div>
+  <div class="mensaje" id="msg"></div>
+  <button class="boton rosa" onclick="nueva()">🔄 Nueva sopa</button>
+</div>
+"""
+SOPA_JS = """
+var PALABRAS = __PAL__, N = 10;
+var DIRS = [[0, 1], [1, 0], [1, 1]];   // → ↓ ↘
+var grid, inicio, encontradas, celdas;
+
+function colocar(g, p) {
+  for (var t = 0; t < 200; t++) {
+    var d = DIRS[Math.floor(Math.random() * DIRS.length)];
+    var r = Math.floor(Math.random() * N), c = Math.floor(Math.random() * N);
+    if (r + d[0] * (p.length - 1) >= N || c + d[1] * (p.length - 1) >= N) continue;
+    var ok = true, i;
+    for (i = 0; i < p.length; i++) {
+      var x = g[r + d[0] * i][c + d[1] * i];
+      if (x !== '' && x !== p[i]) { ok = false; break; }
+    }
+    if (!ok) continue;
+    for (i = 0; i < p.length; i++) g[r + d[0] * i][c + d[1] * i] = p[i];
+    return true;
+  }
+  return false;
+}
+function vacia() {
+  var g = [];
+  for (var r = 0; r < N; r++) { g.push([]); for (var c = 0; c < N; c++) g[r].push(''); }
+  return g;
+}
+function rellenar(g) {
+  var L = 'ABCDEFGHIJLMNOPRSTUV';
+  for (var r = 0; r < N; r++) for (var c = 0; c < N; c++)
+    if (g[r][c] === '') g[r][c] = L[Math.floor(Math.random() * L.length)];
+  return g;
+}
+function generar() {
+  var lista = PALABRAS.slice().sort(function (a, b) { return b.length - a.length; });
+  for (var k = 0; k < 300; k++) {
+    var g = vacia();
+    if (lista.every(function (p) { return colocar(g, p); })) return rellenar(g);
+  }
+  var g2 = vacia();   // plan B: una palabra por fila
+  PALABRAS.forEach(function (p, i) { for (var j = 0; j < p.length; j++) g2[i][j] = p[j]; });
+  return rellenar(g2);
+}
+function nueva() {
+  grid = generar(); inicio = null; encontradas = []; celdas = [];
+  document.getElementById('n').textContent = 0;
+  document.getElementById('msg').textContent = '👆 Toca la primera y la última letra de cada palabra';
+  var s = document.getElementById('sopa'); s.innerHTML = '';
+  for (var r = 0; r < N; r++) {
+    celdas.push([]);
+    for (var c = 0; c < N; c++) {
+      var b = document.createElement('button');
+      b.className = 'l'; b.textContent = grid[r][c];
+      (function (rr, cc) { b.onclick = function () { toca(rr, cc); }; })(r, c);
+      s.appendChild(b); celdas[r].push(b);
+    }
+  }
+  var l = document.getElementById('lista'); l.innerHTML = '';
+  PALABRAS.forEach(function (p, i) {
+    var chip = document.createElement('span');
+    chip.className = 'chip'; chip.id = 'chip' + i; chip.textContent = p;
+    l.appendChild(chip);
+  });
+}
+function limpiarSel() {
+  for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) celdas[r][c].classList.remove('sel');
+}
+function toca(r, c) {
+  var msg = document.getElementById('msg');
+  if (encontradas.length === PALABRAS.length) return;
+  if (!inicio) { inicio = [r, c]; celdas[r][c].classList.add('sel'); return; }
+  var dr = r - inicio[0], dc = c - inicio[1];
+  var alineada = (dr === 0 || dc === 0 || Math.abs(dr) === Math.abs(dc));
+  if (!alineada || (dr === 0 && dc === 0)) {      // empieza una selección nueva desde aquí
+    limpiarSel();
+    if (dr === 0 && dc === 0) { inicio = null; return; }
+    inicio = [r, c]; celdas[r][c].classList.add('sel'); return;
+  }
+  var largo = Math.max(Math.abs(dr), Math.abs(dc)) + 1;
+  var sr = dr === 0 ? 0 : (dr > 0 ? 1 : -1), sc = dc === 0 ? 0 : (dc > 0 ? 1 : -1);
+  var cs = [], texto = '';
+  for (var i = 0; i < largo; i++) {
+    var rr = inicio[0] + sr * i, cc = inicio[1] + sc * i;
+    cs.push([rr, cc]); texto += grid[rr][cc];
+  }
+  var rev = texto.split('').reverse().join('');
+  var idx = -1;
+  PALABRAS.forEach(function (p, k) { if (p === texto || p === rev) idx = k; });
+  limpiarSel(); inicio = null;
+  if (idx < 0) { msg.textContent = '🤔 Esa no está en la lista. ¡Sigue buscando!'; return; }
+  if (encontradas.indexOf(idx) > -1) { msg.textContent = '✅ Esa ya la encontraste.'; return; }
+  encontradas.push(idx);
+  cs.forEach(function (x) { celdas[x[0]][x[1]].classList.add('h' + (idx % 7)); });
+  document.getElementById('chip' + idx).classList.add('hecha');
+  document.getElementById('chip' + idx).textContent = '✅ ' + PALABRAS[idx];
+  document.getElementById('n').textContent = encontradas.length;
+  if (encontradas.length === PALABRAS.length) {
+    msg.textContent = '🎉 ¡Las encontraste todas!'; fiesta();
+  } else {
+    msg.textContent = '⭐ ¡Muy bien! Encontraste ' + PALABRAS[idx];
+  }
+}
+nueva();
+"""
+
+
+def juego_sopa():
+    return juego("#CFF5E7", SOPA_CSS, SOPA_HTML, SOPA_JS, {"__PAL__": SOPA_PALABRAS})
+
+
+# ----- Juego 4: Crucigrama -----
+# d = 0 horizontal, 1 vertical; (f, c) = fila y columna donde empieza la palabra
+CRUCIGRAMA = [
+    {"p": "IGUALDAD", "f": 0, "c": 0, "d": 1, "pista": "Cuando todas las personas valen lo mismo y tienen las mismas oportunidades."},
+    {"p": "TRABAJO", "f": 1, "c": 2, "d": 0, "pista": "Lo que hacen las personas para ganarse la vida, con una paga justa."},
+    {"p": "RESPETO", "f": 1, "c": 3, "d": 1, "pista": "Tratar bien a los demás, aunque piensen distinto a ti."},
+    {"p": "ESCUELA", "f": 3, "c": 2, "d": 0, "pista": "Lugar donde aprendes a leer, escribir y descubrir cosas nuevas."},
+    {"p": "DERECHOS", "f": 5, "c": 0, "d": 0, "pista": "Cosas que todas las personas podemos tener, hacer y exigir."},
+    {"p": "COMUNIDAD", "f": 7, "c": 2, "d": 0, "pista": "Grupo de personas que viven juntas en un mismo barrio o pueblo."},
+    {"p": "VOTAR", "f": 0, "c": 8, "d": 1, "pista": "Elegir con tu opinión a quienes nos representan."},
+    {"p": "DIGNIDAD", "f": 0, "c": 10, "d": 1, "pista": "Valor que tiene toda persona, solo por ser persona."},
+]
+
+CRUCI_CSS = """
+  .pistaact { background: #fff; border-radius: 20px; padding: 10px 14px; font-size: 18px; line-height: 1.35;
+              margin-bottom: 14px; min-height: 58px; display: flex; align-items: center; justify-content: center; }
+  .cruci { display: grid; gap: 3px; margin: 0 auto 8px; }
+  .cel { position: relative; aspect-ratio: 1; }
+  .cel input { width: 100%; height: 100%; text-align: center; font-family: inherit; font-size: clamp(14px, 4vw, 22px);
+               font-weight: 600; color: #4A4063; background: #fff; border: 3px solid #E5DBFF; border-radius: 10px;
+               padding: 6px 0 0; text-transform: uppercase; outline: none; }
+  .cel.act input { background: #FFF3B0; border-color: #F2C94C; }
+  .cel.cur input { background: #FFE066; border-color: #E8A317; }
+  .cel input.bien { background: #CFF5E7; border-color: #7ED9B8; }
+  .cel input.mal { background: #FFD6E8; border-color: #FF9EC4; }
+  .cel input.pista { color: #8E5CFF; }
+  .cel .n { position: absolute; top: 2px; left: 5px; font-size: 11px; font-weight: 600; pointer-events: none; }
+  .fila { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .dosc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: left; margin-top: 16px; }
+  .dosc h4 { font-size: 18px; margin-bottom: 6px; }
+  .it { background: #fff; border-radius: 14px; padding: 7px 10px; margin-bottom: 6px; font-size: 15px;
+        line-height: 1.3; cursor: pointer; }
+  .it:hover { background: #FFF3B0; }
+"""
+CRUCI_HTML = """
+<div class="tablero">
+  <div class="pistaact" id="pista">👆 Toca una casilla para empezar</div>
+  <div class="cruci" id="cruci"></div>
+  <div class="fila">
+    <button class="boton" onclick="revisar()">✅ Revisar</button>
+    <button class="boton" onclick="darPista()">💡 Pista</button>
+    <button class="boton rosa" onclick="borrar()">🧹 Borrar todo</button>
+  </div>
+  <div class="mensaje" id="msg"></div>
+  <div class="dosc">
+    <div><h4>→ Horizontales</h4><div id="hor"></div></div>
+    <div><h4>↓ Verticales</h4><div id="ver"></div></div>
+  </div>
+</div>
+"""
+CRUCI_JS = """
+var ENT = __ENT__;   // d: 0 horizontal, 1 vertical
+var H = 0, W = 0, SOL = {}, INP = {}, PAL = {}, cursor = null, actual = null, dir = 0, ganado = false;
+
+function clave(r, c) { return r + ',' + c; }
+function celdasDe(e) {
+  var out = [];
+  for (var i = 0; i < e.p.length; i++) out.push([e.f + (e.d ? i : 0), e.c + (e.d ? 0 : i)]);
+  return out;
+}
+function construir() {
+  ENT.forEach(function (e) {
+    celdasDe(e).forEach(function (rc, i) {
+      var k = clave(rc[0], rc[1]);
+      SOL[k] = e.p[i];
+      PAL[k] = PAL[k] || {};
+      PAL[k][e.d] = e;
+      H = Math.max(H, rc[0] + 1); W = Math.max(W, rc[1] + 1);
+    });
+  });
+  var inicios = [];
+  ENT.forEach(function (e) { var k = clave(e.f, e.c); if (inicios.indexOf(k) < 0) inicios.push(k); });
+  inicios.sort(function (a, b) {
+    var x = a.split(',').map(Number), y = b.split(',').map(Number);
+    return (x[0] - y[0]) || (x[1] - y[1]);
+  });
+  ENT.forEach(function (e) { e.n = inicios.indexOf(clave(e.f, e.c)) + 1; });
+
+  var g = document.getElementById('cruci');
+  g.style.gridTemplateColumns = 'repeat(' + W + ', minmax(0, 1fr))';
+  g.style.maxWidth = (W * 48) + 'px';
+  for (var r = 0; r < H; r++) {
+    for (var c = 0; c < W; c++) {
+      var k = clave(r, c), d = document.createElement('div');
+      if (SOL[k]) {
+        d.className = 'cel';
+        var inp = document.createElement('input');
+        inp.maxLength = 1; inp.autocomplete = 'off';
+        INP[k] = inp;
+        enlazar(inp, r, c);
+        d.appendChild(inp);
+        var ni = inicios.indexOf(k);
+        if (ni > -1) {
+          var n = document.createElement('span');
+          n.className = 'n'; n.textContent = ni + 1;
+          d.appendChild(n);
+        }
+      }
+      g.appendChild(d);
+    }
+  }
+  [0, 1].forEach(function (dd) {
+    var cont = document.getElementById(dd ? 'ver' : 'hor');
+    ENT.filter(function (e) { return e.d === dd; }).sort(function (a, b) { return a.n - b.n; }).forEach(function (e) {
+      var it = document.createElement('div');
+      it.className = 'it'; it.textContent = e.n + '. ' + e.pista;
+      it.onclick = function () { dir = e.d; elegir(clave(e.f, e.c), false); };
+      cont.appendChild(it);
+    });
+  });
+  var primera = ENT.slice().sort(function (a, b) { return a.n - b.n; })[0];
+  dir = primera.d; actual = primera; cursor = clave(primera.f, primera.c);
+  resaltar();
+}
+function enlazar(inp, r, c) {
+  var k = clave(r, c);
+  inp.addEventListener('mousedown', function () { elegir(k, k === cursor); });
+  inp.addEventListener('focus', function () { if (cursor !== k) elegir(k, false); });
+  inp.addEventListener('input', function () {
+    inp.value = inp.value.toUpperCase().replace(/[^A-ZÑ]/g, '').slice(-1);
+    inp.className = '';
+    if (inp.value) avanzar(k, 1);
+    comprobarFin();
+  });
+  inp.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Backspace' && !inp.value) { avanzar(k, -1); ev.preventDefault(); }
+    else if (ev.key === 'ArrowRight') mover(r, c, 0, 1);
+    else if (ev.key === 'ArrowLeft') mover(r, c, 0, -1);
+    else if (ev.key === 'ArrowDown') mover(r, c, 1, 0);
+    else if (ev.key === 'ArrowUp') mover(r, c, -1, 0);
+  });
+}
+function elegir(k, cambiar) {
+  var p = PAL[k], otra = dir ? 0 : 1;
+  if (cambiar && p[otra]) dir = otra;
+  else if (!p[dir]) dir = p[0] ? 0 : 1;
+  actual = p[dir]; cursor = k;
+  resaltar();
+  INP[k].focus();
+}
+function resaltar() {
+  Object.keys(INP).forEach(function (k) { INP[k].parentNode.classList.remove('act', 'cur'); });
+  celdasDe(actual).forEach(function (rc) { INP[clave(rc[0], rc[1])].parentNode.classList.add('act'); });
+  INP[cursor].parentNode.classList.add('cur');
+  document.getElementById('pista').textContent = actual.n + (actual.d ? ' ↓  ' : ' →  ') + actual.pista;
+}
+function avanzar(k, paso) {
+  var cs = celdasDe(actual), i = 0;
+  while (i < cs.length && clave(cs[i][0], cs[i][1]) !== k) i++;
+  var j = i + paso;
+  if (j < 0 || j >= cs.length) return;
+  var nk = clave(cs[j][0], cs[j][1]);
+  cursor = nk; resaltar(); INP[nk].focus();
+  if (paso < 0) { INP[nk].value = ''; INP[nk].className = ''; }
+}
+function mover(r, c, dr, dc) {
+  var rr = r + dr, cc = c + dc;
+  while (rr >= 0 && rr < H && cc >= 0 && cc < W) {
+    var nk = clave(rr, cc);
+    if (INP[nk]) { dir = dr !== 0 ? 1 : 0; elegir(nk, false); return; }
+    rr += dr; cc += dc;
+  }
+}
+function revisar() {
+  var bien = 0, total = 0;
+  Object.keys(INP).forEach(function (k) {
+    total++;
+    var v = INP[k].value;
+    if (!v) { INP[k].className = ''; return; }
+    if (v === SOL[k]) { INP[k].className = 'bien'; bien++; } else { INP[k].className = 'mal'; }
+  });
+  var msg = document.getElementById('msg');
+  if (bien === total) {
+    msg.textContent = '🎉 ¡Completaste el crucigrama!';
+    if (!ganado) { ganado = true; fiesta(); }
+  } else {
+    msg.textContent = '🔎 Tienes ' + bien + ' de ' + total + ' letras bien. Las rosadas necesitan otra mirada.';
+  }
+}
+function comprobarFin() {
+  var ok = Object.keys(INP).every(function (k) { return INP[k].value === SOL[k]; });
+  if (ok) revisar();
+}
+function darPista() {
+  var cs = celdasDe(actual), msg = document.getElementById('msg');
+  for (var i = 0; i < cs.length; i++) {
+    var k = clave(cs[i][0], cs[i][1]);
+    if (INP[k].value !== SOL[k]) {
+      INP[k].value = SOL[k]; INP[k].className = 'pista';
+      msg.textContent = '💡 Te regalé una letra.';
+      comprobarFin();
+      return;
+    }
+  }
+  msg.textContent = '✅ Esta palabra ya está completa.';
+}
+function borrar() {
+  Object.keys(INP).forEach(function (k) { INP[k].value = ''; INP[k].className = ''; });
+  ganado = false;
+  document.getElementById('msg').textContent = '';
+}
+construir();
+"""
+
+
+def juego_crucigrama():
+    return juego("#FFE5CC", CRUCI_CSS, CRUCI_HTML, CRUCI_JS, {"__ENT__": CRUCIGRAMA})
+
+
+# ---------- Páginas ----------
+def contenedor(clave):
+    """Contenedor con nombre (sirve para decorar sus botones con CSS)."""
+    try:
+        return st.container(key=clave)
+    except TypeError:  # versiones antiguas de Streamlit sin key=
+        return st.container()
+
+
+def pagina_inicio():
+    st.markdown(
+        f'<div class="banner"><img src="data:image/jpeg;base64,{BANNER_B64}" '
+        'alt="Derechos. Son tuyos, defiéndelos."></div>',
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """
+        <div class="intro" id="derechos">
+          <div class="intro-titulo">‘Derechos. Son tuyos. Defiéndelos.’</div>
+          <p>Es una serie de 7 videos y materiales educativos que enseñan sobre algunos derechos humanos
+             y los derechos que tenemos según la Constitución de Puerto Rico.</p>
+          <p>No podemos defender nuestros derechos si no los conocemos. Por eso, queremos ayudar a que todas
+             las personas de Puerto Rico conozcan sus derechos y los de sus comunidades. Así podrán
+             protegerlos y asegurarse de que se respeten.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    # Las tarjetas van centradas en una columna central
+    _, centro, _ = st.columns([1, 2.4, 1])
+    for i, d in enumerate(DERECHOS):
+        with centro:
+            components.html(flashcard(d, i), height=ALTO_CARTA + 40)
+
+
+def banner_juego(emoji, titulo, subtitulo):
+    st.markdown(
+        f"""
+        <div class="juegos-banner">
+          <div><span class="flota">{emoji}</span><span class="flota">⭐</span><span class="flota">🎈</span><span class="flota">🌈</span><span class="flota">✨</span></div>
+          <div class="juegos-titulo">{titulo}</div>
+          <p>{subtitulo}</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def pagina_juegos():
+    """Menú de juegos: solo botones decorados que llevan a la página de cada juego."""
+    banner_juego("🎮", "¡Juega y aprende!", "Elige un juego, diviértete y descubre cuánto sabes sobre tus derechos.")
+    _, centro, _ = st.columns([1, 3, 1])
     with centro:
-        components.html(flashcard(d, i), height=ALTO_CARTA + 40)
+        fila1 = st.columns(2, gap="large")
+        fila2 = st.columns(2, gap="large")
+        for i, (pagina, etiqueta) in enumerate(JUEGOS_MENU):
+            with (fila1 + fila2)[i]:
+                with contenedor(f"juego_{i}"):
+                    st.page_link(pagina, label=etiqueta)
+
+
+def pagina_de_juego(instrucciones, contenido, alto):
+    """Cuerpo común de cada página de juego: botón de volver, instrucciones y el juego."""
+    _, centro, _ = st.columns([1, 2.4, 1])
+    with centro:
+        with contenedor("volver"):
+            st.page_link(juegos, label="⬅️ Volver a los juegos")
+        st.markdown(f'<div class="como">{instrucciones}</div>', unsafe_allow_html=True)
+        components.html(contenido, height=alto)
+
+
+def pagina_memoria():
+    banner_juego("🧠", "Memoria de derechos", "Encuentra las parejas.")
+    pagina_de_juego("<b>Cómo se juega:</b> toca las tarjetas y encuentra las parejas: "
+                    "cada dibujo va con el nombre de su derecho.", juego_memoria(), 720)
+
+
+def pagina_preguntas():
+    banner_juego("🕵️", "¿Qué derecho es?", "Lee la situación y descubre el derecho.")
+    pagina_de_juego("<b>Cómo se juega:</b> lee la situación y elige qué derecho se está cumpliendo.",
+                    juego_quiz(), 620)
+
+
+def pagina_sopa():
+    banner_juego("🔍", "Sopa de letras", "Encuentra las palabras escondidas.")
+    pagina_de_juego("<b>Cómo se juega:</b> las palabras están escondidas en horizontal, vertical o en diagonal "
+                    "(y también al revés). Toca la primera letra y luego la última.", juego_sopa(), 860)
+
+
+def pagina_crucigrama():
+    banner_juego("✏️", "Crucigrama", "Completa las palabras con las pistas.")
+    pagina_de_juego("<b>Cómo se juega:</b> toca una casilla, lee la pista y escribe la palabra. "
+                    "Si te atascas, usa el botón de pista. Toca otra vez la misma casilla para cambiar de dirección.",
+                    juego_crucigrama(), 960)
+
+
+# ---------- Navegación entre páginas ----------
+inicio = st.Page(pagina_inicio, title="Inicio", icon="🏠", default=True)
+juegos = st.Page(pagina_juegos, title="Juegos", icon="🎮", url_path="juegos")
+memoria = st.Page(pagina_memoria, title="Memoria", icon="🧠", url_path="memoria")
+preguntas = st.Page(pagina_preguntas, title="¿Qué derecho es?", icon="🕵️", url_path="que-derecho-es")
+sopa = st.Page(pagina_sopa, title="Sopa de letras", icon="🔍", url_path="sopa-de-letras")
+crucigrama = st.Page(pagina_crucigrama, title="Crucigrama", icon="✏️", url_path="crucigrama")
+
+# Botones del menú de juegos (en este orden): (página, texto del botón)
+JUEGOS_MENU = [
+    (memoria, "🧠  Memoria"),
+    (preguntas, "🕵️  ¿Qué derecho es?"),
+    (sopa, "🔍  Sopa de letras"),
+    (crucigrama, "✏️  Crucigrama"),
+]
+
+try:
+    navegacion = st.navigation([inicio, juegos, memoria, preguntas, sopa, crucigrama], position="hidden")
+except TypeError:  # versiones antiguas de Streamlit que no tienen position="hidden"
+    navegacion = st.navigation([inicio, juegos, memoria, preguntas, sopa, crucigrama])
+
+# ---------- Encabezado (se muestra en TODAS las páginas) ----------
+# Orden: logo, Herramientas, YouTube, Quiénes somos, Contáctanos
+st.header("", anchor="inicio", divider=False)
+
+cabecera = st.columns([2.4, 1.2, 1.2, 1.4, 1.3], vertical_alignment="center")
+cabecera[0].image(base64.b64decode(LOGO_B64), width=320)
+with cabecera[1].popover("🧰 Herramientas", use_container_width=True):
+    st.page_link(inicio, label="Derechos", icon="⚖️")
+    st.page_link(juegos, label="Juegos", icon="🎮")
+    st.markdown("[📘 Material para educadores](#)")  # pon aquí el enlace cuando esté lista esa sección
+cabecera[2].link_button("▶️ YouTube", YOUTUBE, use_container_width=True)
+with cabecera[3].popover("👋 Quiénes somos", use_container_width=True):
+    for texto, url in QUIENES_SOMOS:
+        st.markdown(f"[{texto}]({url})")
+cabecera[4].link_button("💌 Contáctanos", f"{BASE}/contactanos", use_container_width=True)
+
+# ---------- Contenido de la página elegida ----------
+navegacion.run()
 
 # ---------- Pie de página: solo el recuadro de redes sociales ----------
 redes = " ".join(f'<a href="{u}" target="_blank">{n}</a>' for n, u in SOCIALES)
