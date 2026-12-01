@@ -20,28 +20,14 @@ SOCIALES = [
 
 # Menú: (texto, enlace, submenú)
 MENU = [
-    ("📰 Publicaciones", f"{BASE}/publicaciones/", []),
     ("🧰 Herramientas", None, [
-        ("Crédito por trabajo", f"{BASE}/credito-por-trabajo-para-incentivar-nuestra-economia/"),
-        ("Diccionario de la Deuda", f"{BASE}/diccionario-de-la-deuda/"),
-        ("Gastos Tributarios", f"{BASE}/privilegios-contributivos/"),
-        ("Impuesto Mínimo Global", f"{BASE}/impuesto-minimo-global/"),
-        ("Laboratorio Comunitario", "https://laboratoriocomunitario.com/"),
-        ("Mapa de impacto EITC", f"{BASE}/mapa-de-impacto-2025/"),
-        ("Observatorio Fiscal", "https://www.observatoriofiscalpr.com"),
-        ("Quién Me Representa", "https://www.quienmerepresentapr.com/"),
-        ("Reclama Tu Dinero", "https://reclamatudineropr.com/"),
-        ("Seguridad Alimentaria", f"{BASE}/seguridad-alimentaria/"),
+        ("Derechos", "#derechos"),          # baja a las flashcards de esta misma página
+        ("Juegos", "#"),                    # pon aquí el enlace de tus juegos
+        ("Material para educadores", "#"),  # pon aquí el enlace del material
     ]),
     ("👋 Quiénes somos", None, [
         ("Sobre nosotros", f"{BASE}/sobre-nosotros/"),
         ("Misión", f"{BASE}/sobre-nosotros/#mision"),
-    ]),
-    ("✏️ Blog", f"{BASE}/blog/", []),
-    ("📣 Prensa", None, [
-        ("EA en los medios", f"{BASE}/ea-en-los-medios/"),
-        ("Comunicados de prensa", f"{BASE}/comunicados-de-prensa/"),
-        ("Contacto de prensa", f"{BASE}/contacto-de-prensa-2/"),
     ]),
 ]
 
@@ -235,10 +221,10 @@ st.markdown(
 
 # ---------- Barra superior: redes + contacto ----------
 st.header("", anchor="inicio", divider=False)
-barra = st.columns([1, 1, 1, 1, 2, 1.4])
-for col, (nombre, url) in zip(barra[:4], SOCIALES):
-    col.link_button(nombre, url, use_container_width=True)
-barra[5].link_button("💌 Contáctanos", f"{BASE}/contactanos", use_container_width=True)
+barra = st.columns([1, 5, 1.4])
+barra[0].link_button("▶️ YouTube", "https://www.youtube.com/channel/UCQ5LcPlbtv0khuKXO-u2a6w/videos",
+                     use_container_width=True)
+barra[2].link_button("💌 Contáctanos", f"{BASE}/contactanos", use_container_width=True)
 
 # ---------- Encabezado: logo, menú, apóyanos ----------
 cabecera = st.columns([1.6] + [1] * len(MENU) + [1.2])
@@ -367,6 +353,8 @@ def flashcard(d, i):
         salida = salida.replace(clave, valor)
     return salida
 
+
+st.header("", anchor="derechos", divider=False)
 
 # Las tarjetas van centradas en una columna central
 _, centro, _ = st.columns([1, 2.4, 1])
