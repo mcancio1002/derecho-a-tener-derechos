@@ -122,7 +122,7 @@ DERECHOS = [
 st.markdown(
     """
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Open+Sans:wght@600;700;800&display=swap');
 
       :root {
         --crema: #FFF9F0;
@@ -140,12 +140,16 @@ st.markdown(
         background: linear-gradient(180deg, #FFF9F0 0%, #F3EBFF 45%, #E6F7F1 100%);
         color: var(--texto);
       }
-      /* Información: Verdana. Títulos y botones: Fredoka. */
+      /* Información: Verdana. Títulos: Open Sans. Botones: Fredoka. */
       .stApp p, .stApp label, .stApp a, .stApp input {
         font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif;
         color: var(--texto);
       }
-      .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp button,
+      .stApp h1, .stApp h2, .stApp h3, .stApp h4 {
+        font-family: 'Open Sans', Arial, Helvetica, sans-serif;
+        color: var(--texto);
+      }
+      .stApp button,
       button[data-testid^="stBaseButton"] p, a[data-testid^="stBaseLinkButton"] p,
       [data-testid="stPopover"] button p, a[data-testid="stPageLink-NavLink"] p,
       div[class*="st-key-juego_"] a p, .st-key-volver a p {
@@ -199,9 +203,9 @@ st.markdown(
       .banner img { display: block; width: 100%; height: auto; border-radius: 27px; }
 
       /* Texto de introducción */
-      .intro { max-width: 900px; margin: 0 auto 0.6rem; text-align: center; }
-      .intro-titulo { font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif;
-                      font-size: clamp(1.9rem, 4.2vw, 2.9rem); font-weight: 600; line-height: 1.2;
+      .intro { max-width: 900px; margin: 0 auto 1.6rem; text-align: center; }
+      .intro-titulo { font-family: 'Open Sans', Arial, Helvetica, sans-serif;
+                      font-size: clamp(1.9rem, 4.2vw, 2.9rem); font-weight: 700; line-height: 1.2;
                       color: var(--texto); margin: 0 0 16px; }
       .intro p { font-size: 1.1rem; line-height: 1.8; margin: 0 0 14px; }
       .intro p:last-child { margin-bottom: 0; }
@@ -217,8 +221,8 @@ st.markdown(
       .juegos-banner { max-width: 1000px; margin: 10px auto 30px; padding: 26px 20px; border-radius: 36px;
                        text-align: center; border: 6px solid #fff; box-shadow: 0 8px 0 rgba(74,64,99,.25);
                        background: linear-gradient(135deg, #FFD6E8, #FFF3B0, #CFF5E7, #D4ECFF, #E5DBFF); }
-      .juegos-titulo { font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif;
-                       font-size: clamp(2.1rem, 5.5vw, 3.6rem); font-weight: 600; color: var(--texto); margin: 4px 0 8px; }
+      .juegos-titulo { font-family: 'Open Sans', Arial, Helvetica, sans-serif;
+                       font-size: clamp(2.1rem, 5.5vw, 3.6rem); font-weight: 800; color: var(--texto); margin: 4px 0 8px; }
       .juegos-banner p { font-size: 1.05rem; margin: 0; }
       .flota { display: inline-block; font-size: 2.4rem; margin: 0 10px; animation: flota 2.2s ease-in-out infinite; }
       .flota:nth-child(2) { animation-delay: .3s; } .flota:nth-child(3) { animation-delay: .6s; }
@@ -248,9 +252,42 @@ st.markdown(
       .st-key-volver a:hover { transform: translateY(-2px); }
 
       /* Material para educadores */
-      .mat-titulo { font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif; font-size: 1.3rem;
-                    font-weight: 600; color: var(--texto); border: 4px solid #fff; border-radius: 22px;
+      .mat-titulo { font-family: 'Open Sans', Arial, Helvetica, sans-serif; font-size: 1.3rem;
+                    font-weight: 700; color: var(--texto); border: 4px solid #fff; border-radius: 22px;
                     padding: 8px 18px; margin: 22px 0 10px; box-shadow: 0 5px 0 rgba(74,64,99,.30); }
+
+      /* Botones desplegables de arriba (Herramientas, Quiénes somos): siempre con el mismo color, también abiertos */
+      [data-testid="stPopover"] button, [data-testid="stPopover"] button:hover,
+      [data-testid="stPopover"] button:focus, [data-testid="stPopover"] button[aria-expanded="true"] {
+        background: var(--cielo) !important; border-color: var(--cielo-fuerte) !important; color: var(--texto) !important;
+      }
+
+      /* Menú que se abre: fondo claro y bordes como los botones de arriba */
+      div[data-baseweb="popover"], div[data-baseweb="popover"] > div {
+        background: transparent !important; border: none !important; box-shadow: none !important;
+      }
+      div[data-baseweb="popover"] [data-testid="stPopoverBody"], [data-testid="stPopoverBody"] {
+        background: var(--crema) !important; border: 3px solid var(--cielo-fuerte) !important;
+        border-radius: 24px !important; box-shadow: 0 6px 0 var(--cielo-fuerte) !important;
+        padding: 10px 12px !important; min-width: 270px;
+      }
+      [data-testid="stPopoverBody"] a {
+        display: flex !important; align-items: center; gap: .5rem; width: 100%; box-sizing: border-box;
+        margin: 6px 0; padding: .4rem 1rem; text-decoration: none !important; opacity: 1 !important;
+        background: var(--cielo) !important; border: 3px solid var(--cielo-fuerte) !important;
+        border-radius: 999px; box-shadow: 0 4px 0 var(--cielo-fuerte);
+        font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif; font-weight: 600;
+        transition: transform .12s ease, box-shadow .12s ease;
+      }
+      [data-testid="stPopoverBody"] a p {
+        margin: 0 !important; font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+        font-size: 1.05rem; font-weight: 600; color: var(--texto) !important; opacity: 1 !important;
+      }
+      [data-testid="stPopoverBody"] a, [data-testid="stPopoverBody"] a span { color: var(--texto) !important; }
+      [data-testid="stPopoverBody"] a:hover {
+        background: var(--amarillo) !important; transform: translateY(-2px); box-shadow: 0 6px 0 var(--cielo-fuerte);
+      }
+      [data-testid="stPopoverBody"] [data-testid="stMarkdownContainer"] p { margin: 0; }
 
       /* Volver arriba */
       .arriba { position: fixed; right: 20px; bottom: 20px; width: 56px; height: 56px; border-radius: 50%;
@@ -956,7 +993,7 @@ ALTO_CARTA = 660
 
 PLANTILLA_CARTA = """
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Open+Sans:wght@600;700;800&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif; color: #4A4063;
          background: transparent; padding: 0 10px 16px; }
@@ -992,7 +1029,8 @@ PLANTILLA_CARTA = """
            box-shadow: 0 4px 0 #9CCBFF; }
   .boton:hover { transform: translateY(-2px); }
   .boton.rosa { background: #FFD6E8; border-color: #FF9EC4; box-shadow: 0 4px 0 #FF9EC4; }
-  .frente h2, .frente .num, .frente .pista, .dorso h3, .boton { font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif; }
+  .frente .num, .frente .pista, .boton { font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif; }
+  .frente h2, .dorso h3 { font-family: 'Open Sans', Arial, Helvetica, sans-serif; font-weight: 700; }
 </style>
 
 <div class="escena">
@@ -1091,7 +1129,7 @@ SITUACIONES = [
 
 CSS_JUEGO = """
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Open+Sans:wght@600;700;800&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif; color: #4A4063;
          background: transparent; padding: 0 10px 16px; }
@@ -1487,7 +1525,7 @@ CRUCI_CSS = """
   .cel .n { position: absolute; top: 2px; left: 5px; font-size: 11px; font-weight: 600; pointer-events: none; }
   .fila { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
   .dosc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: left; margin-top: 16px; }
-  .dosc h4 { font-size: 18px; margin-bottom: 6px; }
+  .dosc h4 { font-family: 'Open Sans', Arial, Helvetica, sans-serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; }
   .it { background: #fff; border-radius: 14px; padding: 7px 10px; margin-bottom: 6px; font-size: 13px;
         line-height: 1.3; cursor: pointer; }
   .it:hover { background: #FFF3B0; }
