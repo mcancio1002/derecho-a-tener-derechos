@@ -1,9 +1,11 @@
 import streamlit as st
 
+import html
 import re
 from datetime import date
 
 import streamlit as st
+import streamlit.components.v1 as components
 
 st.set_page_config(page_title="Derecho a tener derechos", page_icon="🌈", layout="wide")
 
@@ -202,7 +204,7 @@ st.markdown(
                  box-shadow: 0 4px 0 var(--lavanda); }
 
       /* Videos y separadores */
-      iframe, video { border-radius: 24px; border: 5px solid #fff; box-shadow: 0 6px 0 var(--lavanda); }
+      video { border-radius: 24px; border: 5px solid #fff; box-shadow: 0 6px 0 var(--lavanda); }
       .deco { text-align: center; font-size: 1.6rem; letter-spacing: 8px; margin: 18px 0; }
 
       /* Formulario de suscripción */
@@ -252,29 +254,130 @@ cabecera[-1].link_button("💖 ¡Apóyanos!", f"{BASE}/apoyanos/", type="primary
 
 st.markdown('<div class="deco">🌈 ⭐ 🎈 ⭐ 🌈</div>', unsafe_allow_html=True)
 
-# ---------- Los 7 derechos ----------
+# ---------- Los 7 derechos: flashcards ----------
+COLORES_CARTA = ["#FFD6E8", "#FFF3B0", "#CFF5E7", "#D4ECFF", "#E5DBFF", "#FFE5CC", "#FFD6E8"]
+ALTO_CARTA = 600
+
+PLANTILLA_CARTA = """
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif; color: #4A4063;
+         background: transparent; padding: 6px 10px 16px; }
+  .escena { perspective: 1200px; max-width: 640px; margin: 0 auto; }
+  .carta { height: __ALTO__px; background: __COLOR__; border: 5px solid #fff; border-radius: 32px;
+           box-shadow: 0 8px 0 rgba(74,64,99,.25); overflow: hidden; transition: transform .28s ease; }
+  .cara { height: 100%; padding: 22px; display: flex; flex-direction: column; align-items: center; }
+
+  /* Frente */
+  .frente { justify-content: center; text-align: center; cursor: pointer; gap: 10px;
+            border: 4px dashed rgba(74,64,99,.3); border-radius: 26px; margin: 0; }
+  .frente .emoji { font-size: 96px; line-height: 1; }
+  .frente .num { background: #fff; border-radius: 999px; padding: 4px 18px; font-size: 18px; font-weight: 600; }
+  .frente h2 { font-size: 32px; font-weight: 600; line-height: 1.25; }
+  .frente .pista { margin-top: 14px; background: #fff; border-radius: 999px; padding: 8px 20px; font-size: 18px; }
+  .frente:hover .emoji { transform: scale(1.1) rotate(-4deg); }
+  .frente .emoji { transition: transform .15s ease; }
+
+  /* Dorso */
+  .dorso { display: none; text-align: center; gap: 12px; overflow-y: auto; justify-content: flex-start; }
+  .dorso h3 { font-size: 24px; font-weight: 600; line-height: 1.25; }
+  .dorso p { font-size: 18px; line-height: 1.55; }
+  .video { width: 100%; aspect-ratio: 16 / 9; flex-shrink: 0; border-radius: 20px; overflow: hidden;
+           background: #000; border: 4px solid #fff; }
+  .video iframe { width: 100%; height: 100%; border: 0; }
+  .detalle { display: none; background: #fff; border-radius: 20px; padding: 12px 16px; text-align: left;
+             font-size: 17px; line-height: 1.55; }
+  .fila { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; padding-bottom: 6px; }
+  .boton { font-family: inherit; font-size: 17px; font-weight: 600; color: #4A4063; background: #D4ECFF;
+           border: 3px solid #9CCBFF; border-radius: 999px; padding: 6px 18px; cursor: pointer;
+           box-shadow: 0 4px 0 #9CCBFF; }
+  .boton:hover { transform: translateY(-2px); }
+  .boton.rosa { background: #FFD6E8; border-color: #FF9EC4; box-shadow: 0 4px 0 #FF9EC4; }
+</style>
+
+<div class="escena">
+  <div class="carta" id="carta">
+    <div class="cara frente" id="frente" onclick="voltear()">
+      <div class="emoji">__EMOJI__</div>
+      <div class="num">Derecho __NUM__ de 7</div>
+      <h2>__TITULO__</h2>
+      <div class="pista">👆 ¡Toca para voltear!</div>
+    </div>
+    <div class="cara dorso" id="dorso">
+      <h3>__EMOJI__ __TITULO__</h3>
+      <div class="video"><iframe id="vid" data-src="https://www.youtube.com/embed/__VIDEO__"
+        title="__TITULO__" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+        allowfullscreen></iframe></div>
+      <p>__RESUMEN__</p>
+      <div class="detalle" id="detalle">__DETALLE__</div>
+      <div class="fila">
+        <button class="boton" id="mas" onclick="mas()">👀 Ver más</button>
+        <button class="boton rosa" onclick="voltear()">🔄 Volver</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  var abierta = false, ocupado = false;
+  function voltear() {
+    if (ocupado) return;
+    ocupado = true;
+    var c = document.getElementById('carta');
+    c.style.transform = 'rotateY(90deg)';
+    setTimeout(function () {
+      abierta = !abierta;
+      document.getElementById('frente').style.display = abierta ? 'none' : 'flex';
+      document.getElementById('dorso').style.display = abierta ? 'flex' : 'none';
+      var v = document.getElementById('vid');
+      v.src = abierta ? v.dataset.src : 'about:blank';   // al volver, el video se detiene
+      c.style.transition = 'none';
+      c.style.transform = 'rotateY(-90deg)';
+      void c.offsetWidth;
+      c.style.transition = 'transform .28s ease';
+      c.style.transform = 'rotateY(0deg)';
+      setTimeout(function () { ocupado = false; }, 300);
+    }, 280);
+  }
+  function mas() {
+    var d = document.getElementById('detalle');
+    var visible = d.style.display === 'block';
+    d.style.display = visible ? 'none' : 'block';
+    document.getElementById('mas').textContent = visible ? '👀 Ver más' : '🙈 Ver menos';
+  }
+</script>
+"""
+
+
+def flashcard(d, i):
+    """Devuelve el HTML de una flashcard (frente: título; dorso: info + video)."""
+    valores = {
+        "__ALTO__": str(ALTO_CARTA),
+        "__COLOR__": COLORES_CARTA[i % len(COLORES_CARTA)],
+        "__EMOJI__": d["emoji"],
+        "__NUM__": str(i + 1),
+        "__TITULO__": html.escape(d["titulo"].split(". ", 1)[-1]),
+        "__VIDEO__": d["video"],
+        "__RESUMEN__": html.escape(d["resumen"]),
+        "__DETALLE__": html.escape(d["detalle"]),
+    }
+    salida = PLANTILLA_CARTA
+    for clave, valor in valores.items():
+        salida = salida.replace(clave, valor)
+    return salida
+
+
+# Las tarjetas van centradas en una columna central
+_, centro, _ = st.columns([1, 2.4, 1])
 for i, d in enumerate(DERECHOS):
-    clave = f"abierto_{i}"
-    st.session_state.setdefault(clave, False)
-
-    texto, video = st.columns(2, gap="large")
-    with texto:
-        st.markdown(f'<div class="titulo c{i}">{d["emoji"]} {d["titulo"]}</div>', unsafe_allow_html=True)
-        st.write(d["resumen"])
-        if st.session_state[clave]:
-            st.markdown(f'<div class="detalle">{d["detalle"]}</div>', unsafe_allow_html=True)
-
-        b1, b2, b3 = st.columns([1, 2, 1.4])
-        etiqueta = "🙈 Ver menos" if st.session_state[clave] else "👀 Ver más"
-        if b1.button(etiqueta, key=f"btn_{i}", use_container_width=True):
-            st.session_state[clave] = not st.session_state[clave]
-            st.rerun()
-        b2.link_button("📘 Para material educativo pulsa aquí", f"{BASE}/wp-content/uploads/{d['pdf']}",
+    with centro:
+        components.html(flashcard(d, i), height=ALTO_CARTA + 40)
+        p1, p2 = st.columns(2)
+        p1.link_button("📘 Para material educativo pulsa aquí", f"{BASE}/wp-content/uploads/{d['pdf']}",
                        type="primary", use_container_width=True)
-        b3.link_button("🖍️ Formato libro B/N", f"{BASE}/wp-content/uploads/{d['bn']}",
+        p2.link_button("🖍️ Formato libro B/N", f"{BASE}/wp-content/uploads/{d['bn']}",
                        use_container_width=True)
-    with video:
-        st.video(f"https://www.youtube.com/watch?v={d['video']}")
     st.markdown('<div class="deco">⭐ 🎈 ⭐</div>', unsafe_allow_html=True)
 
 # ---------- Suscríbete ----------
@@ -319,6 +422,3 @@ st.markdown(
 
 # ---------- Volver arriba ----------
 st.markdown('<a class="arriba" href="#inicio" title="Volver arriba">🚀</a>', unsafe_allow_html=True)
-
-# ---------- Volver arriba ----------
-st.markdown('<a class="arriba" href="#inicio" title="Volver arriba">&uarr;</a>', unsafe_allow_html=True)
