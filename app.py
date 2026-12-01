@@ -7,7 +7,7 @@ import json
 import streamlit as st
 import streamlit.components.v1 as components
 
-st.set_page_config(page_title="Derecho a tener derechos", page_icon="🌈", layout="wide")
+st.set_page_config(page_title="Derecho a tener derechos", page_icon="🎓", layout="wide")
 
 BASE = "https://espaciosabiertos.org"
 
@@ -100,34 +100,41 @@ DERECHOS = [
     },
 ]
 
-# ---------- Estilos pastel para niños ----------
+# ---------- Estilos infantiles con colores vivos ----------
 st.markdown(
     """
     <style>
       @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap');
 
       :root {
-        --crema: #FFF9F0;
-        --rosa: #FFD6E8;     --rosa-fuerte: #FF9EC4;
-        --durazno: #FFE5CC;
-        --amarillo: #FFF3B0;
-        --menta: #CFF5E7;
-        --cielo: #D4ECFF;    --cielo-fuerte: #9CCBFF;
-        --lavanda: #E5DBFF;
-        --texto: #4A4063;
+        --crema: #FFFDF7;
+        --rosa: #FF6FB5;     --rosa-fuerte: #D6338A;
+        --durazno: #FFA630;
+        --amarillo: #FFD23F;
+        --menta: #4CD98A;
+        --cielo: #3FA9F5;    --cielo-fuerte: #1B6EC2;
+        --lavanda: #A66CFF;
+        --texto: #1B1F4B;
       }
 
-      /* Fondo con degradado suave */
+      /* Fondo claro para que los colores vivos resalten */
       .stApp {
-        background: linear-gradient(180deg, #FFF9F0 0%, #F3EBFF 45%, #E6F7F1 100%);
+        background: linear-gradient(180deg, #FFFDF7 0%, #F2F8FF 100%);
         color: var(--texto);
       }
-      .stApp p, .stApp label, .stApp a, .stApp h1, .stApp h2, .stApp h3, .stApp h4,
-      .stApp input, .stApp button {
+      /* Información: Verdana. Títulos y botones: Fredoka. */
+      .stApp p, .stApp label, .stApp a, .stApp input {
+        font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif;
+        color: var(--texto);
+      }
+      .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp button,
+      button[data-testid^="stBaseButton"] p, a[data-testid^="stBaseLinkButton"] p,
+      [data-testid="stPopover"] button p, a[data-testid="stPageLink-NavLink"] p,
+      div[class*="st-key-juego_"] a p, .st-key-volver a p {
         font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif;
         color: var(--texto);
       }
-      .stApp p { font-size: 1.15rem; line-height: 1.7; }
+      .stApp p { font-size: 1.05rem; line-height: 1.7; }
       [data-testid="stHeader"] { background: transparent; }
 
       /* Botones (normales, de enlace y desplegables) */
@@ -169,8 +176,8 @@ st.markdown(
 
       /* Banner con borde colorido */
       .banner { max-width: 1100px; margin: 10px auto 56px; padding: 9px; border-radius: 36px;
-                background: linear-gradient(135deg, #FF9EC4, #FFE066, #7ED9B8, #9CCBFF, #C3A6FF, #FF9EC4);
-                box-shadow: 0 6px 0 rgba(74,64,99,.25); }
+                background: linear-gradient(135deg, #FF5A5F, #FFA630, #FFD23F, #4CD98A, #3FA9F5, #A66CFF, #FF5A5F);
+                box-shadow: 0 6px 0 rgba(27,31,75,.25); }
       .banner img { display: block; width: 100%; height: auto; border-radius: 27px; }
 
       /* Texto de introducción */
@@ -178,11 +185,11 @@ st.markdown(
       .intro-titulo { font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif;
                       font-size: clamp(1.9rem, 4.2vw, 2.9rem); font-weight: 600; line-height: 1.2;
                       color: var(--texto); margin: 0 0 16px; }
-      .intro p { font-size: 1.25rem; line-height: 1.75; margin: 0 0 14px; }
+      .intro p { font-size: 1.1rem; line-height: 1.8; margin: 0 0 14px; }
       .intro p:last-child { margin-bottom: 0; }
 
       /* Pie de página */
-      .pie { background: linear-gradient(135deg, #E5DBFF, #D4ECFF, #CFF5E7); color: var(--texto);
+      .pie { background: linear-gradient(135deg, #A66CFF, #3FA9F5, #4CD98A); color: var(--texto);
              padding: 28px; border-radius: 32px; text-align: center; margin-top: 24px;
              border: 4px solid #fff; box-shadow: 0 6px 0 var(--lavanda); }
       .pie p { margin: 0; }
@@ -190,38 +197,45 @@ st.markdown(
 
       /* Página de juegos */
       .juegos-banner { max-width: 1000px; margin: 10px auto 30px; padding: 26px 20px; border-radius: 36px;
-                       text-align: center; border: 6px solid #fff; box-shadow: 0 8px 0 rgba(74,64,99,.25);
-                       background: linear-gradient(135deg, #FFD6E8, #FFF3B0, #CFF5E7, #D4ECFF, #E5DBFF); }
+                       text-align: center; border: 6px solid #fff; box-shadow: 0 8px 0 rgba(27,31,75,.25);
+                       background: linear-gradient(135deg, #FF6FB5, #FFD23F, #4CD98A, #3FA9F5, #A66CFF); }
       .juegos-titulo { font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif;
                        font-size: clamp(2.1rem, 5.5vw, 3.6rem); font-weight: 600; color: var(--texto); margin: 4px 0 8px; }
-      .juegos-banner p { font-size: 1.25rem; margin: 0; }
+      .juegos-banner p { font-size: 1.05rem; margin: 0; }
       .flota { display: inline-block; font-size: 2.4rem; margin: 0 10px; animation: flota 2.2s ease-in-out infinite; }
       .flota:nth-child(2) { animation-delay: .3s; } .flota:nth-child(3) { animation-delay: .6s; }
       .flota:nth-child(4) { animation-delay: .9s; } .flota:nth-child(5) { animation-delay: 1.2s; }
       @keyframes flota { 0%, 100% { transform: translateY(0) rotate(-6deg); }
                          50% { transform: translateY(-14px) rotate(6deg); } }
       .como { max-width: 640px; margin: 4px auto 10px; background: #fff; border: 3px dashed var(--cielo-fuerte);
-              border-radius: 22px; padding: 10px 18px; text-align: center; font-size: 1.1rem; }
+              border-radius: 22px; padding: 10px 18px; text-align: center; font-size: 1rem; }
       /* Botones del menú de juegos */
+      div[class*="st-key-juego_"], div[class*="st-key-juego_"] [data-testid="stPageLink"] { width: 100%; }
       div[class*="st-key-juego_"] a { display: flex; justify-content: center; align-items: center; width: 100%;
-          min-height: 150px; border: 5px solid #fff; border-radius: 34px; text-decoration: none;
-          box-shadow: 0 9px 0 rgba(74,64,99,.25); transition: transform .15s ease, box-shadow .15s ease; }
-      div[class*="st-key-juego_"] a p { font-size: 2rem !important; font-weight: 600; text-align: center; margin: 0; }
+          height: 170px; box-sizing: border-box; padding: 0 14px; border: 5px solid #fff; border-radius: 34px; text-decoration: none;
+          box-shadow: 0 9px 0 rgba(27,31,75,.25); transition: transform .15s ease, box-shadow .15s ease; }
+      div[class*="st-key-juego_"] a p { font-size: clamp(1.4rem, 2.4vw, 2rem) !important; font-weight: 600;
+          line-height: 1.25; text-align: center; margin: 0; }
       div[class*="st-key-juego_"] a:hover { transform: translateY(-7px) rotate(-1.5deg) scale(1.02);
-          box-shadow: 0 16px 0 rgba(74,64,99,.25); }
-      .st-key-juego_0 a { background: #FFD6E8; } .st-key-juego_1 a { background: #FFF3B0; }
-      .st-key-juego_2 a { background: #CFF5E7; } .st-key-juego_3 a { background: #D4ECFF; }
+          box-shadow: 0 16px 0 rgba(27,31,75,.25); }
+      .st-key-juego_0 a { background: #FF6FB5; } .st-key-juego_1 a { background: #FFD23F; }
+      .st-key-juego_2 a { background: #4CD98A; } .st-key-juego_3 a { background: #3FA9F5; }
 
       /* Botón para volver al menú de juegos */
-      .st-key-volver a { display: inline-flex; background: var(--amarillo); border: 3px solid #F2C94C;
-          border-radius: 999px; padding: 6px 20px; box-shadow: 0 4px 0 #F2C94C; text-decoration: none; }
+      .st-key-volver a { display: inline-flex; background: var(--amarillo); border: 3px solid #C79100;
+          border-radius: 999px; padding: 6px 20px; box-shadow: 0 4px 0 #C79100; text-decoration: none; }
       .st-key-volver a:hover { transform: translateY(-2px); }
+
+      /* Material para educadores */
+      .mat-titulo { font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif; font-size: 1.3rem;
+                    font-weight: 600; color: var(--texto); border: 4px solid #fff; border-radius: 22px;
+                    padding: 8px 18px; margin: 22px 0 10px; box-shadow: 0 5px 0 rgba(27,31,75,.30); }
 
       /* Volver arriba */
       .arriba { position: fixed; right: 20px; bottom: 20px; width: 56px; height: 56px; border-radius: 50%;
                 background: var(--amarillo); color: var(--texto) !important; text-decoration: none !important;
                 display: flex; align-items: center; justify-content: center; font-size: 26px; z-index: 999;
-                border: 4px solid #F2C94C; box-shadow: 0 5px 0 #F2C94C; }
+                border: 4px solid #C79100; box-shadow: 0 5px 0 #C79100; }
       .arriba:hover { transform: translateY(-4px); }
     </style>
     """,
@@ -916,23 +930,23 @@ BANNER_B64 = (
 )
 
 # ---------- Los 7 derechos: flashcards ----------
-COLORES_CARTA = ["#FFD6E8", "#FFF3B0", "#CFF5E7", "#D4ECFF", "#E5DBFF", "#FFE5CC", "#FFD6E8"]
-ALTO_CARTA = 600
+COLORES_CARTA = ["#FF6FB5", "#FFD23F", "#4CD98A", "#3FA9F5", "#A66CFF", "#FFA630", "#FF6FB5"]
+ALTO_CARTA = 660
 
 PLANTILLA_CARTA = """
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif; color: #4A4063;
+  body { font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif; color: #1B1F4B;
          background: transparent; padding: 0 10px 16px; }
   .escena { perspective: 1200px; max-width: 640px; margin: 0 auto; }
   .carta { height: __ALTO__px; background: __COLOR__; border: 5px solid #fff; border-radius: 32px;
-           box-shadow: 0 8px 0 rgba(74,64,99,.25); overflow: hidden; transition: transform .28s ease; }
+           box-shadow: 0 8px 0 rgba(27,31,75,.25); overflow: hidden; transition: transform .28s ease; }
   .cara { height: 100%; padding: 22px; display: flex; flex-direction: column; align-items: center; }
 
   /* Frente */
   .frente { justify-content: center; text-align: center; cursor: pointer; gap: 10px;
-            border: 4px dashed rgba(74,64,99,.3); border-radius: 26px; margin: 0; }
+            border: 4px dashed rgba(27,31,75,.3); border-radius: 26px; margin: 0; }
   .frente .emoji { font-size: 96px; line-height: 1; }
   .frente .num { background: #fff; border-radius: 999px; padding: 4px 18px; font-size: 18px; font-weight: 600; }
   .frente h2 { font-size: 32px; font-weight: 600; line-height: 1.25; }
@@ -943,18 +957,19 @@ PLANTILLA_CARTA = """
   /* Dorso */
   .dorso { display: none; text-align: center; gap: 12px; overflow-y: auto; justify-content: flex-start; }
   .dorso h3 { font-size: 24px; font-weight: 600; line-height: 1.25; }
-  .dorso p { font-size: 18px; line-height: 1.55; }
+  .dorso p { font-size: 15px; line-height: 1.55; }
   .video { width: 100%; aspect-ratio: 16 / 9; flex-shrink: 0; border-radius: 20px; overflow: hidden;
            background: #000; border: 4px solid #fff; }
   .video iframe { width: 100%; height: 100%; border: 0; }
   .detalle { display: none; background: #fff; border-radius: 20px; padding: 12px 16px; text-align: left;
-             font-size: 17px; line-height: 1.55; }
+             font-size: 14px; line-height: 1.55; }
   .fila { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; padding-bottom: 6px; }
-  .boton { font-family: inherit; font-size: 17px; font-weight: 600; color: #4A4063; background: #D4ECFF;
-           border: 3px solid #9CCBFF; border-radius: 999px; padding: 6px 18px; cursor: pointer;
-           box-shadow: 0 4px 0 #9CCBFF; }
+  .boton { font-family: inherit; font-size: 17px; font-weight: 600; color: #1B1F4B; background: #3FA9F5;
+           border: 3px solid #1B6EC2; border-radius: 999px; padding: 6px 18px; cursor: pointer;
+           box-shadow: 0 4px 0 #1B6EC2; }
   .boton:hover { transform: translateY(-2px); }
-  .boton.rosa { background: #FFD6E8; border-color: #FF9EC4; box-shadow: 0 4px 0 #FF9EC4; }
+  .boton.rosa { background: #FF6FB5; border-color: #D6338A; box-shadow: 0 4px 0 #D6338A; }
+  .frente h2, .frente .num, .frente .pista, .dorso h3, .boton { font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif; }
 </style>
 
 <div class="escena">
@@ -1054,28 +1069,29 @@ CSS_JUEGO = """
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif; color: #4A4063;
+  body { font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif; color: #1B1F4B;
          background: transparent; padding: 0 10px 16px; }
   .tablero { max-width: 640px; margin: 0 auto; background: __FONDO__; border: 5px solid #fff;
-             border-radius: 32px; box-shadow: 0 8px 0 rgba(74,64,99,.25); padding: 20px; text-align: center; }
+             border-radius: 32px; box-shadow: 0 8px 0 rgba(27,31,75,.25); padding: 20px; text-align: center; }
   .barra { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
            margin-bottom: 14px; font-size: 19px; font-weight: 600; }
   .pildora { background: #fff; border-radius: 999px; padding: 6px 16px; }
-  .boton { font-family: inherit; font-size: 18px; font-weight: 600; color: #4A4063; background: #D4ECFF;
-           border: 3px solid #9CCBFF; border-radius: 999px; padding: 8px 22px; cursor: pointer;
-           box-shadow: 0 4px 0 #9CCBFF; margin-top: 10px; }
+  .boton { font-family: inherit; font-size: 18px; font-weight: 600; color: #1B1F4B; background: #3FA9F5;
+           border: 3px solid #1B6EC2; border-radius: 999px; padding: 8px 22px; cursor: pointer;
+           box-shadow: 0 4px 0 #1B6EC2; margin-top: 10px; }
   .boton:hover { transform: translateY(-2px); }
-  .boton.rosa { background: #FFD6E8; border-color: #FF9EC4; box-shadow: 0 4px 0 #FF9EC4; }
-  .mensaje { min-height: 34px; margin-top: 10px; font-size: 20px; font-weight: 600; line-height: 1.35; }
+  .boton.rosa { background: #FF6FB5; border-color: #D6338A; box-shadow: 0 4px 0 #D6338A; }
+  .mensaje { min-height: 34px; margin-top: 10px; font-size: 16px; font-weight: 600; line-height: 1.4; }
   .confeti { position: fixed; top: -40px; font-size: 28px; pointer-events: none; animation: cae 2.4s linear forwards; }
   @keyframes cae { to { transform: translateY(110vh) rotate(360deg); } }
   __EXTRA__
+  .boton, .pildora, .barra { font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif; }
 </style>
 """
 
 JS_COMUN = """
 function fiesta() {
-  var e = ['🎉', '⭐', '🎈', '🌈', '✨', '💛'];
+  var e = ['🎓', '📚', '✏️', '🎒', '📖', '🖍️'];
   for (var i = 0; i < 30; i++) {
     var s = document.createElement('span');
     s.className = 'confeti';
@@ -1108,13 +1124,13 @@ def juego(fondo, extra_css, cuerpo, script, datos=None):
 # ----- Juego 1: Memoria de derechos -----
 MEMORIA_CSS = """
   .rejilla { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-  .c { height: 104px; font-family: inherit; font-size: 40px; color: #4A4063; background: #FFD6E8;
+  .c { height: 104px; font-family: inherit; font-size: 40px; color: #1B1F4B; background: #FF6FB5;
        border: 3px solid #fff; border-radius: 20px; cursor: pointer; padding: 4px;
-       box-shadow: 0 4px 0 rgba(74,64,99,.25); word-break: break-word; }
+       box-shadow: 0 4px 0 rgba(27,31,75,.25); word-break: break-word; }
   .c:hover { transform: scale(1.04); }
   .c.vol { background: #fff; }
-  .c.nom { font-size: 16px; font-weight: 600; }
-  .c.ok { background: #CFF5E7; border-color: #7ED9B8; }
+  .c.nom { font-size: 12px; font-weight: 600; }
+  .c.ok { background: #4CD98A; border-color: #1E9E5A; }
 """
 MEMORIA_HTML = """
 <div class="tablero">
@@ -1182,20 +1198,20 @@ iniciar();
 
 def juego_memoria():
     pares = [[d["emoji"], n] for d, n in zip(DERECHOS, NOMBRES_CORTOS)]
-    return juego("#FFF3B0", MEMORIA_CSS, MEMORIA_HTML, MEMORIA_JS, {"__PARES__": pares})
+    return juego("#FFD23F", MEMORIA_CSS, MEMORIA_HTML, MEMORIA_JS, {"__PARES__": pares})
 
 
 # ----- Juego 2: ¿Qué derecho es? -----
 QUIZ_CSS = """
   .progreso { height: 14px; background: #fff; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
-  #prog { height: 100%; width: 0; background: linear-gradient(90deg, #FF9EC4, #FFE066, #7ED9B8); transition: width .3s; }
-  .pregunta { background: #fff; border-radius: 22px; padding: 14px 18px; font-size: 21px; line-height: 1.45; margin-bottom: 14px; }
+  #prog { height: 100%; width: 0; background: linear-gradient(90deg, #FF6FB5, #FFD23F, #4CD98A); transition: width .3s; }
+  .pregunta { background: #fff; border-radius: 22px; padding: 14px 18px; font-size: 18px; line-height: 1.5; margin-bottom: 14px; }
   .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .op { font-family: inherit; font-size: 18px; font-weight: 600; color: #4A4063; background: #fff;
-        border: 3px solid #E5DBFF; border-radius: 18px; padding: 12px 8px; cursor: pointer; }
-  .op:hover { transform: translateY(-2px); border-color: #C3A6FF; }
-  .op.bien { background: #CFF5E7; border-color: #7ED9B8; }
-  .op.mal { background: #FFD6E8; border-color: #FF9EC4; }
+  .op { font-family: inherit; font-size: 15px; font-weight: 600; color: #1B1F4B; background: #fff;
+        border: 3px solid #A66CFF; border-radius: 18px; padding: 12px 8px; cursor: pointer; }
+  .op:hover { transform: translateY(-2px); border-color: #6A2FD6; }
+  .op.bien { background: #4CD98A; border-color: #1E9E5A; }
+  .op.mal { background: #FF6FB5; border-color: #D6338A; }
 """
 QUIZ_HTML = """
 <div class="tablero">
@@ -1280,7 +1296,7 @@ iniciar();
 
 def juego_quiz():
     nombres = [[d["emoji"], n] for d, n in zip(DERECHOS, NOMBRES_CORTOS)]
-    return juego("#D4ECFF", QUIZ_CSS, QUIZ_HTML, QUIZ_JS, {"__SIT__": SITUACIONES, "__NOM__": nombres})
+    return juego("#3FA9F5", QUIZ_CSS, QUIZ_HTML, QUIZ_JS, {"__SIT__": SITUACIONES, "__NOM__": nombres})
 
 
 # ----- Juego 3: Sopa de letras -----
@@ -1288,16 +1304,16 @@ SOPA_PALABRAS = ["ESCUELA", "JUSTICIA", "DIGNIDAD", "TRABAJO", "RESPETO", "VOTAR
 
 SOPA_CSS = """
   .sopa { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; max-width: 520px; margin: 0 auto 12px; }
-  .l { aspect-ratio: 1; font-family: inherit; font-size: clamp(14px, 3.8vw, 24px); font-weight: 600; color: #4A4063;
-       background: #fff; border: 3px solid #E5DBFF; border-radius: 12px; cursor: pointer; padding: 0; }
-  .l:hover { border-color: #C3A6FF; }
-  .l.sel { background: #FFE066; border-color: #F2C94C; }
-  .l.h0 { background: #FFD6E8; border-color: #FF9EC4; } .l.h1 { background: #CFF5E7; border-color: #7ED9B8; }
-  .l.h2 { background: #D4ECFF; border-color: #9CCBFF; } .l.h3 { background: #E5DBFF; border-color: #C3A6FF; }
-  .l.h4 { background: #FFE5CC; border-color: #FFB57A; } .l.h5 { background: #FFF3B0; border-color: #F2C94C; }
-  .l.h6 { background: #D8F5B8; border-color: #8FD14F; }
+  .l { aspect-ratio: 1; font-family: inherit; font-size: clamp(14px, 3.8vw, 24px); font-weight: 600; color: #1B1F4B;
+       background: #fff; border: 3px solid #A66CFF; border-radius: 12px; cursor: pointer; padding: 0; }
+  .l:hover { border-color: #6A2FD6; }
+  .l.sel { background: #FFB703; border-color: #C79100; }
+  .l.h0 { background: #FF6FB5; border-color: #D6338A; } .l.h1 { background: #4CD98A; border-color: #1E9E5A; }
+  .l.h2 { background: #3FA9F5; border-color: #1B6EC2; } .l.h3 { background: #A66CFF; border-color: #6A2FD6; }
+  .l.h4 { background: #FFA630; border-color: #D9770A; } .l.h5 { background: #FFD23F; border-color: #C79100; }
+  .l.h6 { background: #8BD43F; border-color: #4E9B12; }
   .lista { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0; }
-  .chip { background: #fff; border-radius: 999px; padding: 5px 14px; font-weight: 600; font-size: 17px; }
+  .chip { background: #fff; border-radius: 999px; padding: 5px 14px; font-weight: 600; font-size: 14px; }
   .chip.hecha { text-decoration: line-through; opacity: .6; }
 """
 SOPA_HTML = """
@@ -1415,7 +1431,7 @@ nueva();
 
 
 def juego_sopa():
-    return juego("#CFF5E7", SOPA_CSS, SOPA_HTML, SOPA_JS, {"__PAL__": SOPA_PALABRAS})
+    return juego("#4CD98A", SOPA_CSS, SOPA_HTML, SOPA_JS, {"__PAL__": SOPA_PALABRAS})
 
 
 # ----- Juego 4: Crucigrama -----
@@ -1432,25 +1448,25 @@ CRUCIGRAMA = [
 ]
 
 CRUCI_CSS = """
-  .pistaact { background: #fff; border-radius: 20px; padding: 10px 14px; font-size: 18px; line-height: 1.35;
+  .pistaact { background: #fff; border-radius: 20px; padding: 10px 14px; font-size: 15px; line-height: 1.4;
               margin-bottom: 14px; min-height: 58px; display: flex; align-items: center; justify-content: center; }
   .cruci { display: grid; gap: 3px; margin: 0 auto 8px; }
   .cel { position: relative; aspect-ratio: 1; }
   .cel input { width: 100%; height: 100%; text-align: center; font-family: inherit; font-size: clamp(14px, 4vw, 22px);
-               font-weight: 600; color: #4A4063; background: #fff; border: 3px solid #E5DBFF; border-radius: 10px;
+               font-weight: 600; color: #1B1F4B; background: #fff; border: 3px solid #A66CFF; border-radius: 10px;
                padding: 6px 0 0; text-transform: uppercase; outline: none; }
-  .cel.act input { background: #FFF3B0; border-color: #F2C94C; }
-  .cel.cur input { background: #FFE066; border-color: #E8A317; }
-  .cel input.bien { background: #CFF5E7; border-color: #7ED9B8; }
-  .cel input.mal { background: #FFD6E8; border-color: #FF9EC4; }
-  .cel input.pista { color: #8E5CFF; }
+  .cel.act input { background: #FFD23F; border-color: #C79100; }
+  .cel.cur input { background: #FFB703; border-color: #B36B00; }
+  .cel input.bien { background: #4CD98A; border-color: #1E9E5A; }
+  .cel input.mal { background: #FF6FB5; border-color: #D6338A; }
+  .cel input.pista { color: #6A2FD6; }
   .cel .n { position: absolute; top: 2px; left: 5px; font-size: 11px; font-weight: 600; pointer-events: none; }
   .fila { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
   .dosc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: left; margin-top: 16px; }
   .dosc h4 { font-size: 18px; margin-bottom: 6px; }
-  .it { background: #fff; border-radius: 14px; padding: 7px 10px; margin-bottom: 6px; font-size: 15px;
+  .it { background: #fff; border-radius: 14px; padding: 7px 10px; margin-bottom: 6px; font-size: 13px;
         line-height: 1.3; cursor: pointer; }
-  .it:hover { background: #FFF3B0; }
+  .it:hover { background: #FFD23F; }
 """
 CRUCI_HTML = """
 <div class="tablero">
@@ -1624,7 +1640,7 @@ construir();
 
 
 def juego_crucigrama():
-    return juego("#FFE5CC", CRUCI_CSS, CRUCI_HTML, CRUCI_JS, {"__ENT__": CRUCIGRAMA})
+    return juego("#FFA630", CRUCI_CSS, CRUCI_HTML, CRUCI_JS, {"__ENT__": CRUCIGRAMA})
 
 
 # ---------- Páginas ----------
@@ -1662,11 +1678,11 @@ def pagina_inicio():
             components.html(flashcard(d, i), height=ALTO_CARTA + 40)
 
 
-def banner_juego(emoji, titulo, subtitulo):
+def banner_pagina(emoji, titulo, subtitulo):
     st.markdown(
         f"""
         <div class="juegos-banner">
-          <div><span class="flota">{emoji}</span><span class="flota">⭐</span><span class="flota">🎈</span><span class="flota">🌈</span><span class="flota">✨</span></div>
+          <div><span class="flota">{emoji}</span><span class="flota">📚</span><span class="flota">🎒</span><span class="flota">🎓</span><span class="flota">🖍️</span></div>
           <div class="juegos-titulo">{titulo}</div>
           <p>{subtitulo}</p>
         </div>
@@ -1677,7 +1693,7 @@ def banner_juego(emoji, titulo, subtitulo):
 
 def pagina_juegos():
     """Menú de juegos: solo botones decorados que llevan a la página de cada juego."""
-    banner_juego("🎮", "¡Juega y aprende!", "Elige un juego, diviértete y descubre cuánto sabes sobre tus derechos.")
+    banner_pagina("🏫", "¡Juega y aprende!", "Elige un juego, diviértete y descubre cuánto sabes sobre tus derechos.")
     _, centro, _ = st.columns([1, 3, 1])
     with centro:
         fila1 = st.columns(2, gap="large")
@@ -1699,50 +1715,69 @@ def pagina_de_juego(instrucciones, contenido, alto):
 
 
 def pagina_memoria():
-    banner_juego("🧠", "Memoria de derechos", "Encuentra las parejas.")
+    banner_pagina("🧠", "Memoria de derechos", "Encuentra las parejas.")
     pagina_de_juego("<b>Cómo se juega:</b> toca las tarjetas y encuentra las parejas: "
                     "cada dibujo va con el nombre de su derecho.", juego_memoria(), 720)
 
 
 def pagina_preguntas():
-    banner_juego("🕵️", "¿Qué derecho es?", "Lee la situación y descubre el derecho.")
+    banner_pagina("📝", "¿Qué derecho es?", "Lee la situación y descubre el derecho.")
     pagina_de_juego("<b>Cómo se juega:</b> lee la situación y elige qué derecho se está cumpliendo.",
-                    juego_quiz(), 620)
+                    juego_quiz(), 680)
 
 
 def pagina_sopa():
-    banner_juego("🔍", "Sopa de letras", "Encuentra las palabras escondidas.")
+    banner_pagina("🔍", "Sopa de letras", "Encuentra las palabras escondidas.")
     pagina_de_juego("<b>Cómo se juega:</b> las palabras están escondidas en horizontal, vertical o en diagonal "
-                    "(y también al revés). Toca la primera letra y luego la última.", juego_sopa(), 860)
+                    "(y también al revés). Toca la primera letra y luego la última.", juego_sopa(), 900)
 
 
 def pagina_crucigrama():
-    banner_juego("✏️", "Crucigrama", "Completa las palabras con las pistas.")
+    banner_pagina("✏️", "Crucigrama", "Completa las palabras con las pistas.")
     pagina_de_juego("<b>Cómo se juega:</b> toca una casilla, lee la pista y escribe la palabra. "
                     "Si te atascas, usa el botón de pista. Toca otra vez la misma casilla para cambiar de dirección.",
-                    juego_crucigrama(), 960)
+                    juego_crucigrama(), 1040)
+
+
+def pagina_material():
+    """Material para educadores: los dos botones de cada derecho (PDF y formato libro B/N)."""
+    banner_pagina("📘", "Material para educadores", "Descarga el material de cada derecho para usarlo en clase.")
+    _, centro, _ = st.columns([1, 2.4, 1])
+    for i, d in enumerate(DERECHOS):
+        with centro:
+            st.markdown(
+                f'<div class="mat-titulo" style="background:{COLORES_CARTA[i % len(COLORES_CARTA)]}">'
+                f'{d["emoji"]} {html.escape(d["titulo"])}</div>',
+                unsafe_allow_html=True,
+            )
+            b1, b2 = st.columns(2)
+            b1.link_button("📘 Para material educativo pulsa aquí", f"{BASE}/wp-content/uploads/{d['pdf']}",
+                           type="primary", use_container_width=True)
+            b2.link_button("🖍️ Formato libro B/N", f"{BASE}/wp-content/uploads/{d['bn']}",
+                           use_container_width=True)
 
 
 # ---------- Navegación entre páginas ----------
 inicio = st.Page(pagina_inicio, title="Inicio", icon="🏠", default=True)
 juegos = st.Page(pagina_juegos, title="Juegos", icon="🎮", url_path="juegos")
 memoria = st.Page(pagina_memoria, title="Memoria", icon="🧠", url_path="memoria")
-preguntas = st.Page(pagina_preguntas, title="¿Qué derecho es?", icon="🕵️", url_path="que-derecho-es")
+preguntas = st.Page(pagina_preguntas, title="¿Qué derecho es?", icon="📝", url_path="que-derecho-es")
 sopa = st.Page(pagina_sopa, title="Sopa de letras", icon="🔍", url_path="sopa-de-letras")
 crucigrama = st.Page(pagina_crucigrama, title="Crucigrama", icon="✏️", url_path="crucigrama")
+material = st.Page(pagina_material, title="Material para educadores", icon="📘", url_path="material-educadores")
 
 # Botones del menú de juegos (en este orden): (página, texto del botón)
 JUEGOS_MENU = [
     (memoria, "🧠  Memoria"),
-    (preguntas, "🕵️  ¿Qué derecho es?"),
+    (preguntas, "📝  ¿Qué derecho es?"),
     (sopa, "🔍  Sopa de letras"),
     (crucigrama, "✏️  Crucigrama"),
 ]
 
 try:
-    navegacion = st.navigation([inicio, juegos, memoria, preguntas, sopa, crucigrama], position="hidden")
+    navegacion = st.navigation([inicio, juegos, material, memoria, preguntas, sopa, crucigrama], position="hidden")
 except TypeError:  # versiones antiguas de Streamlit que no tienen position="hidden"
-    navegacion = st.navigation([inicio, juegos, memoria, preguntas, sopa, crucigrama])
+    navegacion = st.navigation([inicio, juegos, material, memoria, preguntas, sopa, crucigrama])
 
 # ---------- Encabezado (se muestra en TODAS las páginas) ----------
 # Orden: logo, Herramientas, YouTube, Quiénes somos, Contáctanos
@@ -1753,7 +1788,7 @@ cabecera[0].image(base64.b64decode(LOGO_B64), width=320)
 with cabecera[1].popover("🧰 Herramientas", use_container_width=True):
     st.page_link(inicio, label="Derechos", icon="⚖️")
     st.page_link(juegos, label="Juegos", icon="🎮")
-    st.markdown("[📘 Material para educadores](#)")  # pon aquí el enlace cuando esté lista esa sección
+    st.page_link(material, label="Material para educadores", icon="📘")
 cabecera[2].link_button("▶️ YouTube", YOUTUBE, use_container_width=True)
 with cabecera[3].popover("👋 Quiénes somos", use_container_width=True):
     for texto, url in QUIENES_SOMOS:
@@ -1771,4 +1806,4 @@ st.markdown(
 )
 
 # ---------- Volver arriba ----------
-st.markdown('<a class="arriba" href="#inicio" title="Volver arriba">🚀</a>', unsafe_allow_html=True)
+st.markdown('<a class="arriba" href="#inicio" title="Volver arriba">⬆️</a>', unsafe_allow_html=True)
