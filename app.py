@@ -1,4 +1,4 @@
-import streamlist as st
+import streamlit as st
 
 import base64
 import html
