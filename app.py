@@ -177,6 +177,13 @@ st.markdown(
                 box-shadow: 0 6px 0 rgba(74,64,99,.25); }
       .banner img { display: block; width: 100%; height: auto; border-radius: 27px; }
 
+      /* Texto de introducción */
+      .intro { max-width: 900px; margin: 0 auto 36px; text-align: center; }
+      .intro-titulo { font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+                      font-size: clamp(1.9rem, 4.2vw, 2.9rem); font-weight: 600; line-height: 1.2;
+                      color: var(--texto); margin: 0 0 16px; }
+      .intro p { font-size: 1.25rem; line-height: 1.75; margin: 0 0 14px; }
+
       /* Pie de página */
       .pie { background: linear-gradient(135deg, #E5DBFF, #D4ECFF, #CFF5E7); color: var(--texto);
              padding: 28px; border-radius: 32px; text-align: center; margin-top: 24px;
@@ -907,6 +914,21 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+# ---------- Texto de introducción ----------
+st.markdown(
+    """
+    <div class="intro">
+      <div class="intro-titulo">‘Derechos. Son tuyos. Defiéndelos.’</div>
+      <p>Es una serie de 7 videos y materiales educativos que enseñan sobre algunos derechos humanos
+         y los derechos que tenemos según la Constitución de Puerto Rico.</p>
+      <p>No podemos defender nuestros derechos si no los conocemos. Por eso, queremos ayudar a que todas
+         las personas de Puerto Rico conozcan sus derechos y los de sus comunidades. Así podrán
+         protegerlos y asegurarse de que se respeten.</p>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
 # ---------- Los 7 derechos: flashcards ----------
 COLORES_CARTA = ["#FFD6E8", "#FFF3B0", "#CFF5E7", "#D4ECFF", "#E5DBFF", "#FFE5CC", "#FFD6E8"]
 ALTO_CARTA = 600
@@ -1028,11 +1050,6 @@ _, centro, _ = st.columns([1, 2.4, 1])
 for i, d in enumerate(DERECHOS):
     with centro:
         components.html(flashcard(d, i), height=ALTO_CARTA + 40)
-        p1, p2 = st.columns(2)
-        p1.link_button("📘 Para material educativo pulsa aquí", f"{BASE}/wp-content/uploads/{d['pdf']}",
-                       type="primary", use_container_width=True)
-        p2.link_button("🖍️ Formato libro B/N", f"{BASE}/wp-content/uploads/{d['bn']}",
-                       use_container_width=True)
 
 # ---------- Pie de página: solo el recuadro de redes sociales ----------
 redes = " ".join(f'<a href="{u}" target="_blank">{n}</a>' for n, u in SOCIALES)
