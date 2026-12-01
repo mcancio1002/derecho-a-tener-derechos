@@ -172,17 +172,18 @@ st.markdown(
       }
 
       /* Banner con borde colorido */
-      .banner { max-width: 1100px; margin: 10px auto 30px; padding: 9px; border-radius: 36px;
+      .banner { max-width: 1100px; margin: 10px auto 56px; padding: 9px; border-radius: 36px;
                 background: linear-gradient(135deg, #FF9EC4, #FFE066, #7ED9B8, #9CCBFF, #C3A6FF, #FF9EC4);
                 box-shadow: 0 6px 0 rgba(74,64,99,.25); }
       .banner img { display: block; width: 100%; height: auto; border-radius: 27px; }
 
       /* Texto de introducción */
-      .intro { max-width: 900px; margin: 0 auto 36px; text-align: center; }
+      .intro { max-width: 900px; margin: 0 auto -0.6rem; text-align: center; }
       .intro-titulo { font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif;
                       font-size: clamp(1.9rem, 4.2vw, 2.9rem); font-weight: 600; line-height: 1.2;
                       color: var(--texto); margin: 0 0 16px; }
       .intro p { font-size: 1.25rem; line-height: 1.75; margin: 0 0 14px; }
+      .intro p:last-child { margin-bottom: 0; }
 
       /* Pie de página */
       .pie { background: linear-gradient(135deg, #E5DBFF, #D4ECFF, #CFF5E7); color: var(--texto);
@@ -917,7 +918,7 @@ st.markdown(
 # ---------- Texto de introducción ----------
 st.markdown(
     """
-    <div class="intro">
+    <div class="intro" id="derechos">
       <div class="intro-titulo">‘Derechos. Son tuyos. Defiéndelos.’</div>
       <p>Es una serie de 7 videos y materiales educativos que enseñan sobre algunos derechos humanos
          y los derechos que tenemos según la Constitución de Puerto Rico.</p>
@@ -938,7 +939,7 @@ PLANTILLA_CARTA = """
   @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif; color: #4A4063;
-         background: transparent; padding: 6px 10px 16px; }
+         background: transparent; padding: 0 10px 16px; }
   .escena { perspective: 1200px; max-width: 640px; margin: 0 auto; }
   .carta { height: __ALTO__px; background: __COLOR__; border: 5px solid #fff; border-radius: 32px;
            box-shadow: 0 8px 0 rgba(74,64,99,.25); overflow: hidden; transition: transform .28s ease; }
@@ -1042,8 +1043,6 @@ def flashcard(d, i):
         salida = salida.replace(clave, valor)
     return salida
 
-
-st.header("", anchor="derechos", divider=False)
 
 # Las tarjetas van centradas en una columna central
 _, centro, _ = st.columns([1, 2.4, 1])
