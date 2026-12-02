@@ -4677,7 +4677,14 @@ _css_iconos = "".join(
     f'vertical-align: middle; background: url("{icono_uri(nom)}") center / contain no-repeat; }}\n'
     for sel, nom, tam in ICONOS_BOTONES
 )
-st.markdown(f"<style>{_css_iconos}</style>", unsafe_allow_html=True)
+# Mini descripción de cada juego, debajo de su nombre en el botón (mismo orden que JUEGOS_MENU)
+DESCRIPCIONES_JUEGOS = ["Encuentra las parejas", "Adivina el derecho", "Busca las palabras"]
+_css_desc = "".join(
+    f'.st-key-juego_{i} a p::after {{ content: "{texto}"; display: block; margin-top: .35em; '
+    f"font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif; font-size: .55em; font-weight: 400; line-height: 1.3; }}\n"
+    for i, texto in enumerate(DESCRIPCIONES_JUEGOS)
+)
+st.markdown(f"<style>{_css_iconos}{_css_desc}</style>", unsafe_allow_html=True)
 
 # ---------- Los 7 derechos: flashcards ----------
 COLORES_CARTA = ["#FFD6E8", "#FFF3B0", "#CFF5E7", "#D4ECFF", "#E5DBFF", "#FFE5CC", "#FFD6E8"]
@@ -5249,7 +5256,7 @@ def pagina_inicio():
     st.markdown(
         """
         <div class="intro" id="derechos">
-          <div class="intro-titulo">‘Derechos. Son tuyos. Defiéndelos.’</div>
+          <div class="intro-titulo">Derechos. Son tuyos. Defiéndelos.</div>
           <p>Es una serie de 7 videos y materiales educativos que enseñan sobre algunos derechos humanos
              y los derechos que tenemos según la Constitución de Puerto Rico.</p>
           <p>No podemos defender nuestros derechos si no los conocemos. Por eso, queremos ayudar a que todas
