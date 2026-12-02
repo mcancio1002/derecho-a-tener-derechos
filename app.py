@@ -228,7 +228,8 @@ st.markdown(
       .juegos-titulo { display: flex; align-items: center; justify-content: center; gap: .3em; }
       .banner-icono { width: 1.1em; height: 1.1em; object-fit: contain; flex-shrink: 0; }
       .como { max-width: 640px; margin: 4px auto 10px; background: #fff; border: 3px dashed var(--cielo-fuerte);
-              border-radius: 22px; padding: 10px 18px; text-align: center; font-size: 1rem; }
+              border-radius: 22px; padding: 10px 18px; text-align: center; font-size: 1rem;
+              font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif; color: var(--texto); }
       /* Botones del menú de juegos */
       div[class*="st-key-juego_"], div[class*="st-key-juego_"] > div,
       div[class*="st-key-juego_"] [data-testid="stElementContainer"],
@@ -269,7 +270,7 @@ st.markdown(
       div[data-baseweb="popover"] [data-testid="stPopoverBody"], [data-testid="stPopoverBody"] {
         background: var(--crema) !important; border: 3px solid var(--cielo-fuerte) !important;
         border-radius: 24px !important; box-shadow: 0 6px 0 var(--cielo-fuerte) !important;
-        padding: 10px 12px !important; min-width: 270px;
+        padding: 10px 12px !important; min-width: min(270px, 84vw);
       }
       [data-testid="stPopoverBody"] a {
         display: flex !important; align-items: center; gap: .5rem; width: 100%; box-sizing: border-box;
@@ -296,6 +297,23 @@ st.markdown(
                 font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif; z-index: 999;
                 border: 4px solid #F2C94C; box-shadow: 0 5px 0 #F2C94C; }
       .arriba:hover { transform: translateY(-4px); }
+
+      /* Teléfonos: márgenes y tamaños un poco más compactos (el diseño no cambia) */
+      @media (max-width: 640px) {
+        .banner { margin: 4px auto 28px; padding: 6px; border-radius: 26px; }
+        .banner img { border-radius: 20px; }
+        .intro { margin-bottom: 1.2rem; }
+        .intro p { font-size: 1rem; line-height: 1.7; }
+        .juegos-banner { padding: 18px 12px; border-width: 4px; border-radius: 28px; margin: 6px auto 20px; }
+        .juegos-titulo { font-size: clamp(1.6rem, 8.5vw, 2.4rem); overflow-wrap: anywhere; }
+        .juegos-banner p { font-size: 1rem; }
+        .como { font-size: .92rem; padding: 8px 14px; }
+        .mat-titulo { font-size: 1.1rem; padding: 8px 14px; gap: 10px; margin: 16px 0 8px; }
+        .mat-icono { width: 36px; height: 36px; }
+        .pie { padding: 18px 12px; border-radius: 26px; }
+        .pie a { margin: 4px 8px; }
+        .arriba { width: 44px; height: 44px; right: 12px; bottom: 12px; font-size: 11px; border-width: 3px; }
+      }
     </style>
     """,
     unsafe_allow_html=True,
@@ -4678,7 +4696,7 @@ _css_iconos = "".join(
     for sel, nom, tam in ICONOS_BOTONES
 )
 # Mini descripción de cada juego, debajo de su nombre en el botón (mismo orden que JUEGOS_MENU)
-DESCRIPCIONES_JUEGOS = ["Encuentra las parejas.", "Adivina el derecho.", "Busca las palabras."]
+DESCRIPCIONES_JUEGOS = ["Encuentra las parejas", "Adivina el derecho", "Busca las palabras"]
 _css_desc = "".join(
     f'.st-key-juego_{i} a p::after {{ content: "{texto}"; display: block; margin-top: .35em; '
     f"font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif; font-size: .55em; font-weight: 400; line-height: 1.3; }}\n"
@@ -4732,6 +4750,17 @@ PLANTILLA_CARTA = """
            box-shadow: 0 4px 0 #9CCBFF; }
   .boton:hover { transform: translateY(-2px); }
   .boton.rosa { background: #FFD6E8; border-color: #FF9EC4; box-shadow: 0 4px 0 #FF9EC4; }
+  html { -webkit-text-size-adjust: 100%; }
+  button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  @media (max-width: 520px) {
+    body { padding: 0 4px 12px; }
+    .cara { padding: 16px; }
+    .frente h2 { font-size: 26px; }
+    .frente .grande { width: 130px; height: 130px; }
+    .dorso h3 { font-size: 19px; }
+    .dorso h3 img { width: 34px; height: 34px; }
+    .dorso p { font-size: 14px; }
+  }
   .frente .num, .frente .pista, .boton { font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif; }
   .frente h2, .dorso h3 { font-family: 'Open Sans', Arial, Helvetica, sans-serif; font-weight: 700; }
 </style>
@@ -4852,6 +4881,15 @@ CSS_JUEGO = """
   .confeti { position: fixed; top: -20px; width: 10px; height: 16px; border-radius: 3px; pointer-events: none;
              animation: cae 2.4s linear forwards; }
   @keyframes cae { to { transform: translateY(110vh) rotate(360deg); } }
+  html { -webkit-text-size-adjust: 100%; }
+  button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  @media (max-width: 520px) {
+    body { padding: 0 4px 12px; }
+    .tablero { padding: 12px; border-width: 4px; border-radius: 26px; }
+    .barra { font-size: 16px; }
+    .mensaje { font-size: 15px; }
+    .boton { font-size: 16px; padding: 7px 18px; }
+  }
   __EXTRA__
   .boton, .pildora, .barra { font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif; }
 </style>
@@ -4900,6 +4938,13 @@ MEMORIA_CSS = """
   .c.nom { font-size: 14px; font-weight: 600; }
   .c.ok { background: #CFF5E7; border-color: #7ED9B8; }
   .c img { width: 72px; height: 72px; object-fit: contain; pointer-events: none; }
+  .rejilla { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 520px) {
+    .rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .c { height: 88px; border-width: 2px; padding: 2px; }
+    .c img { width: 54px; height: 54px; }
+    .c.nom { font-size: clamp(9px, 2.9vw, 12px); overflow-wrap: anywhere; }
+  }
 """
 MEMORIA_HTML = """
 <div class="tablero">
@@ -4984,6 +5029,13 @@ QUIZ_CSS = """
   .op.mal { background: #FFD6E8; border-color: #FF9EC4; }
   .op { display: flex; align-items: center; justify-content: center; gap: 10px; }
   .op img { width: 42px; height: 42px; object-fit: contain; flex-shrink: 0; }
+  .opciones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 520px) {
+    .pregunta { font-size: 16px; padding: 12px 14px; }
+    .op { flex-direction: column; gap: 4px; padding: 8px 4px; font-size: 13px; border-width: 2px; }
+    .op img { width: 34px; height: 34px; }
+    .op span { overflow-wrap: anywhere; }
+  }
 """
 QUIZ_HTML = """
 <div class="tablero">
@@ -5089,6 +5141,12 @@ SOPA_CSS = """
   .lista { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0; }
   .chip { background: #fff; border-radius: 999px; padding: 5px 14px; font-weight: 600; font-size: 14px; }
   .chip.hecha { text-decoration: line-through; opacity: .6; }
+  .sopa { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  @media (max-width: 520px) {
+    .sopa { gap: 3px; }
+    .l { border-width: 2px; border-radius: 9px; font-size: clamp(12px, 4vw, 20px); }
+    .chip { font-size: 13px; padding: 4px 11px; }
+  }
 """
 SOPA_HTML = """
 <div class="tablero">
