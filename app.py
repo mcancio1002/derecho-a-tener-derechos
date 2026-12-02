@@ -4678,7 +4678,7 @@ _css_iconos = "".join(
     for sel, nom, tam in ICONOS_BOTONES
 )
 # Mini descripción de cada juego, debajo de su nombre en el botón (mismo orden que JUEGOS_MENU)
-DESCRIPCIONES_JUEGOS = ["Encuentra las parejas", "Adivina el derecho", "Busca las palabras"]
+DESCRIPCIONES_JUEGOS = ["Encuentra las parejas.", "Adivina el derecho.", "Busca las palabras."]
 _css_desc = "".join(
     f'.st-key-juego_{i} a p::after {{ content: "{texto}"; display: block; margin-top: .35em; '
     f"font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif; font-size: .55em; font-weight: 400; line-height: 1.3; }}\n"
